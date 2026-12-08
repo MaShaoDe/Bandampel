@@ -8,6 +8,7 @@ Zählung: Eine neue Funktion erhöht die mittlere Zahl (1.5.0 zu 1.6.0). Eine Fe
 
 | Version | Gemergt | PR | Inhalt |
 |---|---|---|---|
+| 1.21.0 | 2026-12-09 | dieser PR | Grosses Display: Schalter `UI_WIDE 1`, alle 8 Seiten im Layout 480x320 (`ui_wide.h`). CYD unverändert |
 | 1.20.1 | 2026-12-09 | #61 | Urheberzeile umgestellt auf «Marcel Sauder aka FerienBSD» (Code, Anzeige, Web-Menü, Doku) |
 | 1.20.0 | 2026-12-08 | #60 | Variante DevKit: ESP32 DevKit mit Display-Modul (ST7796 4 Zoll, ILI9488, Drehung, Zentrierung). CYD unverändert |
 | 1.19.4 | 2026-12-08 | [#59](https://github.com/MaShaoDe/Bandampel/pull/59) | STATUS: Regel für Hardware-Varianten (CYD bleibt eingefroren), Variante DevKit mit 4 Zoll vorgemerkt |
