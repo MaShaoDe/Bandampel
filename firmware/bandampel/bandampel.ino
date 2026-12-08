@@ -311,7 +311,17 @@ static bool fetchLive() {
 }
 
 // ---------------- Zeichnen ----------------
+#if UI_WIDE
+// Grosses Display (480 x 320): eigene Zeichenfunktionen in ui_wide.h
+static void wDrawClock();
+static void wDrawHeader();
+static void wDrawFooter();
+static void wDrawPageOverview();
+#endif
 static void drawClock() {
+#if UI_WIDE
+  wDrawClock(); return;
+#endif
   tft.fillRect(196, 0, 124, 26, COL_HDR);   // Uhr beginnt rechts von x=202, links davon steht der Seitenname
   struct tm t;
   char loc[8] = "--:--";
@@ -334,6 +344,9 @@ static void drawClock() {
 }
 
 static void drawHeader() {
+#if UI_WIDE
+  wDrawHeader(); return;
+#endif
   tft.fillRect(0, 0, 320, 26, COL_HDR);
   tft.setFont(&lgfx::fonts::Font4);
   tft.setTextColor(COL_TEXT, COL_HDR);
@@ -399,6 +412,9 @@ static void drawWifiIcon(int cx, int cy, bool ok, int rssi) {
 }
 
 static void drawFooter() {
+#if UI_WIDE
+  wDrawFooter(); return;
+#endif
   tft.fillRect(0, 220, 320, 20, COL_BG);
   tft.setFont(&lgfx::fonts::Font2);
   tft.setTextColor(COL_DIM, COL_BG);
@@ -467,6 +483,9 @@ static void drawTile(int x, int y, int w, int h, const char* label, const String
 }
 
 static void drawPageOverview() {
+#if UI_WIDE
+  wDrawPageOverview(); return;
+#endif
   bool d = haveData;
   drawTile(4,   28,  156, 90, "SFI (Solar Flux)", solar.sfi, d && solar.sfi.length() ? levelSfi(solar.sfi.toInt()) : C_UNK, 1);
   drawTile(160, 28,  156, 90, "K-Index",          solar.k,   d && solar.k.length()   ? levelK(solar.k.toInt())     : C_UNK, 3);
@@ -889,6 +908,8 @@ static void drawPageAbout() {
   tft.drawString("HamQSL, NOAA", 196, 188);
   tft.drawString("wspr.live", 196, 204);
 }
+
+#include "ui_wide.h"   // nur bei UI_WIDE 1 wirksam
 
 static void drawAll() {
   tft.fillScreen(COL_BG);

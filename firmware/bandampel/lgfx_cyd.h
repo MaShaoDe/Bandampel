@@ -11,6 +11,7 @@
 //   PANEL_ILI9488 1   4-Zoll-Modul 480x320 mit ILI9488 (Versuch, UNGETESTET)
 //                     Die Anzeige ist fuer 320x240 gezeichnet und fuellt bei diesen Panels nur einen Teil.
 //   PANEL_CENTER 0/1  Anzeige (320x240) in der Mitte eines groesseren Panels, bei 4 Zoll von selbst 1 (UNGETESTET)
+//   UI_WIDE 1         Seiten fuer 480x320 gezeichnet (eigene Layouts, ui_wide.h), braucht PANEL_ST7796 oder PANEL_ILI9488 (UNGETESTET)
 //   PANEL_ROT 0..7    Bild gedreht? Grundausrichtung des Panels (0 bis 3 = Drehung, 4 bis 7 = gespiegelt), Versuch
 //   PANEL_INVERT 0/1  Farben negativ? umschalten
 //   PANEL_RGB_ORDER 0/1  Rot und Blau vertauscht? umschalten
@@ -28,8 +29,14 @@
 #define PANEL_ILI9488 0
 #endif
 #define PANEL_BIG (PANEL_ST7796 || PANEL_ILI9488)
+#ifndef UI_WIDE
+#define UI_WIDE 0
+#endif
+#if UI_WIDE && !PANEL_BIG
+#error "UI_WIDE 1 braucht PANEL_ST7796 oder PANEL_ILI9488"
+#endif
 #ifndef PANEL_CENTER
-#define PANEL_CENTER PANEL_BIG   // 320x240 Anzeige in der Mitte eines groesseren Panels (Voreinstellung bei 4 Zoll)
+#define PANEL_CENTER (PANEL_BIG && !UI_WIDE)   // 320x240 Anzeige in der Mitte eines groesseren Panels (Voreinstellung bei 4 Zoll)
 #endif
 #ifndef PANEL_ROT
 #define PANEL_ROT 0
