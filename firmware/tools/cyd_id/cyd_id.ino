@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (c) 2026 FerienBSD aka Marcel Sauder
+// Copyright (c) 2026 Marcel Sauder aka FerienBSD
 // CYD Display-ID Test (ohne Library, Bitbang-SPI)
 // Board: ESP32 Dev Module, Serial Monitor 115200
 // Pins ESP32-2432S028: SCLK 14, MOSI 13, MISO 12, CS 15, DC 2, BL 21

@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-<!-- Copyright (c) 2026 FerienBSD aka Marcel Sauder -->
+<!-- Copyright (c) 2026 Marcel Sauder aka FerienBSD -->
 
 # Bandampel: Das Benutzerhandbuch
 
@@ -374,7 +374,7 @@ Stelle in `sketch.yaml` die Flash-Aufteilung «Huge APP» ein, das ist im Reposi
 
 ## 12. Lizenz, Quellen, Kontakt
 
-- **Urheber:** FerienBSD aka Marcel Sauder, Rufzeichen HE9QCU.
+- **Urheber:** Marcel Sauder aka FerienBSD, Rufzeichen HE9QCU.
 - **Lizenzen:** Firmware GPL-3.0-only, Hardware CERN-OHL-P-2.0, Dokumentation CC-BY-4.0. Das heisst: Du darfst alles benutzen, verändern und weitergeben, solange der Urhebervermerk bleibt und der Quelltext offen bleibt. Es gibt keine Gewährleistung.
 - **Datenquellen:** HamQSL (hamqsl.com, N0NBH) mit Daten von NOAA SWPC für die Sonnen- und Bandwerte. wspr.live für die Live-Aktivität. Vielen Dank an die Betreiber. Die Quellen sind für nicht-kommerzielle Nutzung gedacht und werden nur alle 15 bis 30 Minuten abgefragt.
 - **Projekt und Kontakt:** [github.com/MaShaoDe/Bandampel](https://github.com/MaShaoDe/Bandampel). Fehler melden und Ideen einbringen über «Issues». Oder per Funk an HE9QCU.

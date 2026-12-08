@@ -84,4 +84,4 @@ Bandampel is a small ESP32 device with a 2.8 inch colour display that shows HF p
 
 Build guide (German): docs/Nachbauen.md.
 
-Copyright (c) 2026 FerienBSD aka Marcel Sauder
+Copyright (c) 2026 Marcel Sauder aka FerienBSD
