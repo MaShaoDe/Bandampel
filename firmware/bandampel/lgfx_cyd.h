@@ -9,6 +9,10 @@
 //   PANEL_ST7789 1    ST7789 statt ILI9341 (CYD mit 2 USB-Anschluessen, bei Farbstich ausprobieren)
 //   PANEL_INVERT 0/1  Farben negativ? umschalten
 //   PANEL_RGB_ORDER 0/1  Rot und Blau vertauscht? umschalten
+//   BOARD_DEVKIT 1    Versuchsaufbau: ESP32 DevKit auf dem Breadboard mit einem Display-Modul
+//                     (ILI9341 + XPT2046 auf gemeinsamem SPI, zum Beispiel MSP2807). UNGETESTET.
+//                     Pins: SCK 18, MOSI 23, MISO 19 (nur T_DO), TFT_CS 5, DC 21, RST 22,
+//                     T_CS 4, LED 27. Display SDO bleibt unbeschaltet. BOOT-Taste des DevKit = GPIO 0.
 #ifndef PANEL_ST7789
 #define PANEL_ST7789 0
 #endif
@@ -21,6 +25,10 @@
 #endif
 #ifndef PANEL_RGB_ORDER
 #define PANEL_RGB_ORDER 0
+#endif
+
+#ifndef BOARD_DEVKIT
+#define BOARD_DEVKIT 0
 #endif
 
 class LGFX_CYD : public lgfx::LGFX_Device {
@@ -37,24 +45,40 @@ public:
   LGFX_CYD() {
     {
       auto cfg = _bus.config();
+#if BOARD_DEVKIT
+      cfg.spi_host    = SPI3_HOST;
+#else
       cfg.spi_host    = SPI2_HOST;
+#endif
       cfg.spi_mode    = 0;
       cfg.freq_write  = 40000000;
       cfg.freq_read   = 16000000;
       cfg.spi_3wire   = false;
       cfg.use_lock    = true;
       cfg.dma_channel = SPI_DMA_CH_AUTO;
+#if BOARD_DEVKIT
+      cfg.pin_sclk    = 18;
+      cfg.pin_mosi    = 23;
+      cfg.pin_miso    = 19;   // nur fuer den Touch (T_DO), Display SDO bleibt offen
+      cfg.pin_dc      = 21;
+#else
       cfg.pin_sclk    = 14;
       cfg.pin_mosi    = 13;
       cfg.pin_miso    = -1;   // wie im Werksprogramm
       cfg.pin_dc      = 2;
+#endif
       _bus.config(cfg);
       _panel.setBus(&_bus);
     }
     {
       auto cfg = _panel.config();
+#if BOARD_DEVKIT
+      cfg.pin_cs           = 5;
+      cfg.pin_rst          = 22;
+#else
       cfg.pin_cs           = 15;
       cfg.pin_rst          = -1;
+#endif
       cfg.pin_busy         = -1;
       cfg.panel_width      = 240;
       cfg.panel_height     = 320;
@@ -65,12 +89,16 @@ public:
       cfg.invert           = PANEL_INVERT;
       cfg.rgb_order        = PANEL_RGB_ORDER;
       cfg.dlen_16bit       = false;
-      cfg.bus_shared       = false;
+      cfg.bus_shared       = BOARD_DEVKIT ? true : false;
       _panel.config(cfg);
     }
     {
       auto cfg = _light.config();
+#if BOARD_DEVKIT
+      cfg.pin_bl      = 27;
+#else
       cfg.pin_bl      = 21;
+#endif
       cfg.invert      = false;
       cfg.freq        = 44100;
       cfg.pwm_channel = 7;
@@ -83,15 +111,25 @@ public:
       cfg.x_max           = 3900;
       cfg.y_min           = 3700;
       cfg.y_max           = 200;
+      cfg.offset_rotation = 0;
+      cfg.freq            = 1000000;
+#if BOARD_DEVKIT
+      cfg.pin_int         = -1;   // T_IRQ unbeschaltet, Touch wird abgefragt
+      cfg.bus_shared      = true;
+      cfg.spi_host        = SPI3_HOST;
+      cfg.pin_sclk        = 18;
+      cfg.pin_mosi        = 23;
+      cfg.pin_miso        = 19;
+      cfg.pin_cs          = 4;
+#else
       cfg.pin_int         = 36;
       cfg.bus_shared      = false;
-      cfg.offset_rotation = 0;
       cfg.spi_host        = SPI3_HOST;
-      cfg.freq            = 1000000;
       cfg.pin_sclk        = 25;
       cfg.pin_mosi        = 32;
       cfg.pin_miso        = 39;
       cfg.pin_cs          = 33;
+#endif
       _touch.config(cfg);
       _panel.setTouch(&_touch);
     }
