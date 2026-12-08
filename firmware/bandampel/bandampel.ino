@@ -317,6 +317,13 @@ static void wDrawClock();
 static void wDrawHeader();
 static void wDrawFooter();
 static void wDrawPageOverview();
+static void wDrawPageBands();
+static void wDrawPageSun();
+static void wDrawPageModes();
+static void wDrawPageLive();
+static void wDrawPageDetails();
+static void wDrawPageInfo();
+static void wDrawPageAbout();
 #endif
 static void drawClock() {
 #if UI_WIDE
@@ -546,6 +553,9 @@ static String hhmm(time_t t) {
 }
 
 static void drawPageBands() {
+#if UI_WIDE
+  wDrawPageBands(); return;
+#endif
   const int X0 = 40, CW = 34, BW = 28;
   const int YD = 52, YN = 106, BH = 46;
   tft.setFont(&lgfx::fonts::Font2);
@@ -599,6 +609,9 @@ static void drawCentered(const String& t, int cx, int y) {
 
 // Seite Sonne: Bogen mit Sonnen- oder Mondposition, Zeiten, Tageslaenge, Countdown, Grayline
 static void drawPageSun() {
+#if UI_WIDE
+  wDrawPageSun(); return;
+#endif
   const int CX = 160, BASE = 124, R = 96, RN = 22;   // Mitte, Horizont, Radius Tag, Tiefe Nacht
   time_t sr = 0, ss = 0, now = time(nullptr);
   bool have = sunToday(sr, ss);
@@ -719,6 +732,9 @@ static void drawModeBlock(const char* name, bool cw, int y, int bh) {
 }
 
 static void drawPageModes() {
+#if UI_WIDE
+  wDrawPageModes(); return;
+#endif
   const int X0 = 56, CWID = 31;
   tft.setFont(&lgfx::fonts::Font2);
   tft.setTextColor(COL_DIM, COL_BG);
@@ -762,6 +778,9 @@ static Cond liveCond(int i) {
 }
 
 static void drawPageLive() {
+#if UI_WIDE
+  wDrawPageLive(); return;
+#endif
   const int X0 = 8, CW = 34, BW = 26, BASE = 150, HMAX = 100;
   for (int i = 0; i < 9; i++) {
     int cx = X0 + i * CW + CW / 2;
@@ -837,6 +856,9 @@ static void drawDetailCard(int x, int y, const char* label, const String& val, c
 }
 
 static void drawPageDetails() {
+#if UI_WIDE
+  wDrawPageDetails(); return;
+#endif
   bool d = haveData;
   drawDetailCard(4,   30,  "X-Ray (Flares)", solar.xray,  "",     d ? levelXray(solar.xray)   : C_UNK, 1, "ruhig", "leicht erhoeht", "Funkstoerung");
   drawDetailCard(160, 30,  "Sonnenwind",     solar.wind,  "km/s", d ? levelWind(solar.wind)   : C_UNK, 4, "ruhig", "erhoeht", "schnell");
@@ -857,6 +879,9 @@ static void drawInfoRow(int y, const char* label, const String& val, uint16_t co
 }
 
 static void drawPageInfo() {
+#if UI_WIDE
+  wDrawPageInfo(); return;
+#endif
   bool ok = WiFi.status() == WL_CONNECTED;
   String ssid = ok ? WiFi.SSID() : (apActive ? String("Bandampel-Setup") : String("getrennt"));
   if (ssid.length() > 16) ssid = ssid.substring(0, 16);
@@ -879,6 +904,9 @@ static void drawPageInfo() {
 
 // Seite Ueber: Urheber, Lizenz, Kontakt (fest im Code, nicht aenderbar)
 static void drawPageAbout() {
+#if UI_WIDE
+  wDrawPageAbout(); return;
+#endif
   tft.setFont(&lgfx::fonts::Font4);
   tft.setTextColor(COL_TEXT, COL_BG);
   tft.drawString("BANDAMPEL", 8, 28);
