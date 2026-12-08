@@ -10,6 +10,7 @@
 //   PANEL_ST7796 1    4-Zoll-Modul 480x320 mit ST7796 (Versuch, UNGETESTET)
 //   PANEL_ILI9488 1   4-Zoll-Modul 480x320 mit ILI9488 (Versuch, UNGETESTET)
 //                     Die Anzeige ist fuer 320x240 gezeichnet und fuellt bei diesen Panels nur einen Teil.
+//   PANEL_ROT 0..7    Bild gedreht? Grundausrichtung des Panels (0 bis 3 = Drehung, 4 bis 7 = gespiegelt), Versuch
 //   PANEL_INVERT 0/1  Farben negativ? umschalten
 //   PANEL_RGB_ORDER 0/1  Rot und Blau vertauscht? umschalten
 //   BOARD_DEVKIT 1    Versuchsaufbau: ESP32 DevKit auf dem Breadboard mit einem Display-Modul
@@ -26,6 +27,9 @@
 #define PANEL_ILI9488 0
 #endif
 #define PANEL_BIG (PANEL_ST7796 || PANEL_ILI9488)
+#ifndef PANEL_ROT
+#define PANEL_ROT 0
+#endif
 #ifndef PANEL_INVERT
 #if PANEL_ST7789
 #define PANEL_INVERT 1
@@ -98,7 +102,7 @@ public:
       cfg.panel_height     = PANEL_BIG ? 480 : 320;
       cfg.offset_x         = 0;
       cfg.offset_y         = 0;
-      cfg.offset_rotation  = 0;
+      cfg.offset_rotation  = PANEL_ROT;
       cfg.readable         = false;
       cfg.invert           = PANEL_INVERT;
       cfg.rgb_order        = PANEL_RGB_ORDER;
