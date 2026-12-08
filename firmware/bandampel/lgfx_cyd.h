@@ -7,6 +7,9 @@
 
 // Einstellbar in secrets.h (vor diesem Include):
 //   PANEL_ST7789 1    ST7789 statt ILI9341 (CYD mit 2 USB-Anschluessen, bei Farbstich ausprobieren)
+//   PANEL_ST7796 1    4-Zoll-Modul 480x320 mit ST7796 (Versuch, UNGETESTET)
+//   PANEL_ILI9488 1   4-Zoll-Modul 480x320 mit ILI9488 (Versuch, UNGETESTET)
+//                     Die Anzeige ist fuer 320x240 gezeichnet und fuellt bei diesen Panels nur einen Teil.
 //   PANEL_INVERT 0/1  Farben negativ? umschalten
 //   PANEL_RGB_ORDER 0/1  Rot und Blau vertauscht? umschalten
 //   BOARD_DEVKIT 1    Versuchsaufbau: ESP32 DevKit auf dem Breadboard mit einem Display-Modul
@@ -16,6 +19,13 @@
 #ifndef PANEL_ST7789
 #define PANEL_ST7789 0
 #endif
+#ifndef PANEL_ST7796
+#define PANEL_ST7796 0
+#endif
+#ifndef PANEL_ILI9488
+#define PANEL_ILI9488 0
+#endif
+#define PANEL_BIG (PANEL_ST7796 || PANEL_ILI9488)
 #ifndef PANEL_INVERT
 #if PANEL_ST7789
 #define PANEL_INVERT 1
@@ -32,7 +42,11 @@
 #endif
 
 class LGFX_CYD : public lgfx::LGFX_Device {
-#if PANEL_ST7789
+#if PANEL_ST7796
+  lgfx::Panel_ST7796  _panel;
+#elif PANEL_ILI9488
+  lgfx::Panel_ILI9488 _panel;
+#elif PANEL_ST7789
   lgfx::Panel_ST7789  _panel;
 #else
   lgfx::Panel_ILI9341 _panel;
@@ -51,7 +65,7 @@ public:
       cfg.spi_host    = SPI2_HOST;
 #endif
       cfg.spi_mode    = 0;
-      cfg.freq_write  = 40000000;
+      cfg.freq_write  = PANEL_BIG ? 27000000 : 40000000;
       cfg.freq_read   = 16000000;
       cfg.spi_3wire   = false;
       cfg.use_lock    = true;
@@ -80,8 +94,8 @@ public:
       cfg.pin_rst          = -1;
 #endif
       cfg.pin_busy         = -1;
-      cfg.panel_width      = 240;
-      cfg.panel_height     = 320;
+      cfg.panel_width      = PANEL_BIG ? 320 : 240;
+      cfg.panel_height     = PANEL_BIG ? 480 : 320;
       cfg.offset_x         = 0;
       cfg.offset_y         = 0;
       cfg.offset_rotation  = 0;
