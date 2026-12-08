@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (c) 2026 FerienBSD aka Marcel Sauder
+// Copyright (c) 2026 Marcel Sauder aka FerienBSD
 // Layout fuer grosse Displays (480 x 320, UI_WIDE 1). Der CYD (320 x 240) benutzt diese Datei nicht.
 // Jede Seite hat hier eine eigene Zeichenfunktion mit Namen wDraw..., die Aufteilung ist fuer 480 x 320 gerechnet.
 // Alle Seiten haben eine eigene wDraw-Funktion. UNGETESTET.
@@ -377,8 +377,8 @@ static void wDrawPageAbout() {
   tft.drawString("Version " FW_VERSION, 12, 82);
   tft.setTextColor(COL_TEXT, COL_BG);
   tft.drawString("(c) 2026", 12, 110);
-  tft.drawString("FerienBSD aka", 12, 136);
-  tft.drawString("Marcel Sauder", 12, 162);
+  tft.drawString("Marcel Sauder", 12, 136);
+  tft.drawString("aka FerienBSD", 12, 162);
   tft.setTextColor(COL_YELLOW, COL_BG);
   tft.setTextSize(1.5f);
   tft.drawString("HE9QCU", 12, 194);
