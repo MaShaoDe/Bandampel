@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
-<!-- Copyright (c) 2026 FerienBSD aka Marcel Sauder -->
+<!-- Copyright (c) 2026 Marcel Sauder aka FerienBSD -->
 # Nachbauen: Bandampel Firmware auf dem CYD
 
 Du brauchst kein Löten und keine Vorkenntnisse. Ein fertiges Board, ein USB-Kabel und etwa 30 Minuten reichen. Die Anleitung gilt für Windows und macOS. Es gibt 2 Wege zum Aufspielen: mit dem Programm «Arduino IDE» (mit Maus) oder mit `arduino-cli` (Terminal). Nimm einen von beiden.
