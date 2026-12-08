@@ -3,9 +3,9 @@
 Höchstens 30 Zeilen. Immer überschreiben, nicht anhängen. Erledigtes streichen.
 
 ## Stand
-- Bandampel Firmware 1.19.4 im Repo. Auf dem CYD (ESP32-2432S028, ILI9341, arduino-cli, FQBN in `sketch.yaml`) zuletzt bestätigt: 1.18.5. Der Port wechselt beim Umstecken (zuletzt `/dev/cu.wchusbserial210`). Stand 08.12.2026.
+- Bandampel Firmware 1.20.0 im Repo. Auf dem CYD (ESP32-2432S028, ILI9341, arduino-cli, FQBN in `sketch.yaml`) zuletzt bestätigt: 1.18.5. Der Port wechselt beim Umstecken (zuletzt `/dev/cu.wchusbserial210`). Stand 08.12.2026.
 - Phase 1 (Firmware auf dem CYD) ist ein getestetes, nachbaubares System und bleibt eingefroren: nur Fehlerbehebungen, CYD Verhalten unverändert. Neue Hardware-Varianten dürfen dazukommen, solange der CYD Code unverändert bleibt. Sie entstehen im Branch, Merge nach Marcels Test (Marcel Sauder, 08.12.2026). ILI9341 bleibt der Standard.
-- Variante DevKit (ESP32 DevKit auf Breadboard, 4 Zoll ST7796 480x320, Branch test/devkit-breadboard): läuft, Anzeige aber nur 320x240 oben links. Schritt 1: zentrieren (klein). Schritt 2: Seiten für 480x320 neu rechnen (gross, in Etappen). Alles ungetestet bis Marcel am Gerät bestätigt.
+- Variante DevKit (ESP32 DevKit auf Breadboard, 4 Zoll ST7796 480x320) ist seit 1.20.0 im Repo (Anzeige 320x240 zentriert, Marcel 08.12.2026 bestätigt). Ungetestet: ILI9488, 2,8 Zoll am DevKit, Touch. Nächster Schritt: Seiten für 480x320 neu rechnen (gross, in Etappen, CYD unverändert).
 - Ungetestet: fertige .bin im Release (Nachbauen.md 4c, Firmware_V1.md), voller Reset mit BOOT-Taste 10 s, Bestätigung der Werkseinstellung im Menü, Pause zwischen WLAN-Versuchen. Offen: Das Menü wird nur zwischen Datenabrufen bedient (bis 20 s). Einstufungen sind Faustregeln (Vorschlag), keine Prognose.
 - Bilder: 8 Display-Seiten und 7 Web-Reiter (8 Bilder, Funk hat 2) liegen in docs/bilder/ (Display 1.18.9, Web 1.18.2). Es fehlen 00_gesamt, 01_kopf_fuss und 17_boot_countdown (Marcel macht sie).
 

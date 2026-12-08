@@ -8,7 +8,8 @@ Zählung: Eine neue Funktion erhöht die mittlere Zahl (1.5.0 zu 1.6.0). Eine Fe
 
 | Version | Gemergt | PR | Inhalt |
 |---|---|---|---|
-| 1.19.4 | 2026-12-08 | dieser PR | STATUS: Regel für Hardware-Varianten (CYD bleibt eingefroren), Variante DevKit mit 4 Zoll vorgemerkt |
+| 1.20.0 | 2026-12-08 | dieser PR | Variante DevKit: ESP32 DevKit mit Display-Modul (ST7796 4 Zoll, ILI9488, Drehung, Zentrierung). CYD unverändert |
+| 1.19.4 | 2026-12-08 | [#59](https://github.com/MaShaoDe/Bandampel/pull/59) | STATUS: Regel für Hardware-Varianten (CYD bleibt eingefroren), Variante DevKit mit 4 Zoll vorgemerkt |
 | 1.19.3 | 2026-11-22 | [#58](https://github.com/MaShaoDe/Bandampel/pull/58) | Nachbauen 4c: echter Dateiname der .bin, Hinweis auf ILI9341 und ST7789 |
 | 1.19.2 | 2026-11-22 | [#57](https://github.com/MaShaoDe/Bandampel/pull/57) | Fertige .bin als Weg für Nachbauer: Anleitung (Nachbauen 4c) und Bauanleitung für den Release (ungetestet) |
 | 1.19.1 | 2026-11-22 | [#56](https://github.com/MaShaoDe/Bandampel/pull/56) | Handbuch für Funkamateure und angehende: neue Seitennamen, Nutzen pro Seite, Erklärung Propagation, erweitertes Glossar |
