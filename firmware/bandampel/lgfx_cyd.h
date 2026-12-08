@@ -102,10 +102,22 @@ public:
       cfg.pin_rst          = -1;
 #endif
       cfg.pin_busy         = -1;
-      cfg.panel_width      = PANEL_BIG ? 320 : 240;
-      cfg.panel_height     = PANEL_BIG ? 480 : 320;
+#if PANEL_BIG && PANEL_CENTER
+      cfg.panel_width      = 240;   // Fenster 240x320 (wie beim CYD) in der Mitte des Speichers 320x480
+      cfg.panel_height     = 320;
+      cfg.offset_x         = 40;
+      cfg.offset_y         = 80;
+#elif PANEL_BIG
+      cfg.panel_width      = 320;
+      cfg.panel_height     = 480;
       cfg.offset_x         = 0;
       cfg.offset_y         = 0;
+#else
+      cfg.panel_width      = 240;
+      cfg.panel_height     = 320;
+      cfg.offset_x         = 0;
+      cfg.offset_y         = 0;
+#endif
       cfg.offset_rotation  = PANEL_ROT;
       cfg.readable         = false;
       cfg.invert           = PANEL_INVERT;
@@ -157,4 +169,20 @@ public:
     }
     setPanel(&_panel);
   }
+
+#if PANEL_CENTER
+  // Einmal beim Start: ganzen Schirm schwarz machen, danach gilt wieder das kleine Fenster in der Mitte.
+  void centerClear() {
+    auto keep = _panel.config();
+    auto full = keep;
+    full.panel_width  = 320;
+    full.panel_height = 480;
+    full.offset_x     = 0;
+    full.offset_y     = 0;
+    _panel.config(full);
+    setRotation(0);
+    fillScreen(TFT_BLACK);
+    _panel.config(keep);
+  }
+#endif
 };
