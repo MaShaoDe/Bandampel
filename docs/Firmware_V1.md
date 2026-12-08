@@ -152,3 +152,25 @@ Für Nachbauer ohne Entwicklungsumgebung (siehe `Nachbauen.md`, Kapitel 4c) lieg
 3. Dem Release hinzufügen: `gh release upload v<Version> build/esp32.esp32.esp32/bandampel.ino.merged.bin --repo MaShaoDe/Bandampel`. Der Dateiname bleibt beim Herunterladen `bandampel.ino.merged.bin`, auch wenn man mit `#Etikett` eine andere Anzeige setzt.
 
 Die Adressen der Teile (Bootloader 0x1000, Partitionen 0x8000, boot_app0 0xe000, Programm 0x10000) stehen im Upload-Protokoll von arduino-cli. Die zusammengefasste Datei wird ab Adresse 0x0 geschrieben.
+
+## Variante DevKit (ESP32 DevKit mit Display-Modul)
+
+Zusätzlich zum CYD gibt es eine Variante für einen ESP32 DevKit auf dem Breadboard mit einem Display-Modul (ILI9341 oder 4 Zoll mit ST7796, Touch XPT2046 am selben SPI). Der CYD bleibt die Standardvariante und verhält sich wie bisher. Die Variante schaltest du in `secrets.h` ein (siehe `secrets.h.example`).
+
+Getestet (Marcel Sauder, 08.12.2026): DevKit mit 4-Zoll-Modul 480 x 320, Treiber ST7796, Anzeige 320 x 240 in der Mitte. Ungetestet: ILI9488, das 2,8-Zoll-Modul am DevKit, Touch auf der Variante. Die Seiten sind für 320 x 240 gezeichnet, ein 4-Zoll-Display zeigt deshalb ein Fenster mit schwarzem Rand. Ein Neuzeichnen für die ganze Fläche ist geplant.
+
+| Display-Pin | DevKit |
+|---|---|
+| VCC | 3V3 |
+| GND | GND |
+| CS | GPIO5 |
+| RESET | GPIO22 |
+| DC | GPIO21 |
+| SDI (MOSI) und T_DIN | GPIO23 |
+| SCK und T_CLK | GPIO18 |
+| T_DO | GPIO19 |
+| T_CS | GPIO4 |
+| LED | GPIO27 |
+| SDO, T_IRQ | offen |
+
+Ohne Lichtsensor `BRIGHT_MODE 0` setzen. Die BOOT-Taste des DevKit (GPIO0) wirkt wie beim CYD. Ist das Bild verdreht, probiere `PANEL_ROT` 0 bis 3.

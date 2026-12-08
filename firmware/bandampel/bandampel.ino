@@ -81,7 +81,7 @@ static const int LDR_PIN  = 34;
 #ifndef LIVE_MINUTES
 #define LIVE_MINUTES 30           // Zeitfenster der Live-Aktivitaet
 #endif
-#define FW_VERSION "1.19.4"         // Firmware-Version (fest im Code)
+#define FW_VERSION "1.20.0"         // Firmware-Version (fest im Code)
 #define FW_URL "https://github.com/MaShaoDe/Bandampel"
 #ifndef PAGE_ABOUT
 #define PAGE_ABOUT 1              // Ueber (Urheber, Lizenz, Kontakt, QR-Code)
@@ -1049,6 +1049,9 @@ void setup() {
     prefs.end();
   }
   tft.init();
+#if PANEL_CENTER
+  tft.centerClear();   // ganzer Schirm schwarz, danach nur das Fenster 320x240 in der Mitte
+#endif
   tft.setRotation(ROTATION);
   curBrightness = pctToRaw(cfg.brightPct);
   tft.setBrightness(curBrightness);
