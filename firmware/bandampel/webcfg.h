@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (c) 2026 FerienBSD aka Marcel Sauder
+// Copyright (c) 2026 Marcel Sauder aka FerienBSD
 // Web-Menue (Konfigurator) und Notfall-WLAN. Benutzt cfg aus settings.h.
 // Erreichbar unter http://bandampel-001.local oder ueber die IP in der Fusszeile.
 // Ohne bekanntes WLAN oeffnet das Geraet nach 60 Sekunden das WLAN "Bandampel-Setup" (http://192.168.4.1).
@@ -159,7 +159,7 @@ static void webRoot() {
   // 7 Ueber (fest im Code, nicht aenderbar)
   h += F("<section class=tab><div class=card><h2>Bandampel</h2>"
          "<div class=kv><span>Version</span><b>" FW_VERSION "</b></div>"
-         "<div class=kv><span>Urheber</span><b>FerienBSD aka Marcel Sauder</b></div>"
+         "<div class=kv><span>Urheber</span><b>Marcel Sauder aka FerienBSD</b></div>"
          "<div class=kv><span>Rufzeichen</span><b>HE9QCU</b></div>"
          "<div class=kv><span>Projekt</span><b><a style='color:#fc0' href='" FW_URL "' target=_blank>GitHub</a></b></div>"
          "<small>Fehler melden und Ideen einbringen: auf GitHub unter «Issues».</small></div>"
@@ -167,7 +167,7 @@ static void webRoot() {
          "<div class=kv><span>Firmware</span><b>GPL-3.0-only</b></div>"
          "<div class=kv><span>Hardware</span><b>CERN-OHL-P-2.0</b></div>"
          "<div class=kv><span>Dokumentation</span><b>CC-BY-4.0</b></div>"
-         "<small>Copyright (c) 2026 FerienBSD aka Marcel Sauder. Dieses Programm ist freie Software und darf unter den Bedingungen der GPL "
+         "<small>Copyright (c) 2026 Marcel Sauder aka FerienBSD. Dieses Programm ist freie Software und darf unter den Bedingungen der GPL "
          "weitergegeben und verändert werden. Es gibt keine Gewährleistung. Den Quelltext gibt es auf GitHub. "
          "Der Urhebervermerk muss erhalten bleiben.</small></div>"
          "<div class=card><h2>Datenquellen</h2>"

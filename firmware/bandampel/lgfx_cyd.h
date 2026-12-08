@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (c) 2026 FerienBSD aka Marcel Sauder
+// Copyright (c) 2026 Marcel Sauder aka FerienBSD
 // Display- und Touch-Konfiguration fuer ESP32-2432S028 (CYD), ILI9341, XPT2046
 #pragma once
 #define LGFX_USE_V1

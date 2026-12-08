@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Copyright (c) 2026 FerienBSD aka Marcel Sauder
+// Copyright (c) 2026 Marcel Sauder aka FerienBSD
 // Einstellungen zur Laufzeit. Vorgabe sind die Werte aus secrets.h (oder die Standardwerte im Sketch).
 // Gespeicherte Werte im Flash (NVS, Bereich "cfg") haben Vorrang vor den Vorgaben.
 #pragma once
