@@ -1050,6 +1050,10 @@ void setup() {
   }
   tft.init();
   tft.setRotation(ROTATION);
+#if PANEL_CENTER
+  tft.fillScreen(TFT_BLACK);   // ganzer Schirm schwarz, danach nur noch der Bereich 320x240 in der Mitte
+  tft.setViewport((tft.width() - 320) / 2, (tft.height() - 240) / 2, 320, 240);
+#endif
   curBrightness = pctToRaw(cfg.brightPct);
   tft.setBrightness(curBrightness);
   initColors();
