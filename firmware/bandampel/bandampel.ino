@@ -81,7 +81,7 @@ static const int LDR_PIN  = 34;
 #ifndef LIVE_MINUTES
 #define LIVE_MINUTES 30           // Zeitfenster der Live-Aktivitaet
 #endif
-#define FW_VERSION "1.20.1"         // Firmware-Version (fest im Code)
+#define FW_VERSION "1.21.0"         // Firmware-Version (fest im Code)
 #define FW_URL "https://github.com/MaShaoDe/Bandampel"
 #ifndef PAGE_ABOUT
 #define PAGE_ABOUT 1              // Ueber (Urheber, Lizenz, Kontakt, QR-Code)
@@ -311,7 +311,24 @@ static bool fetchLive() {
 }
 
 // ---------------- Zeichnen ----------------
+#if UI_WIDE
+// Grosses Display (480 x 320): eigene Zeichenfunktionen in ui_wide.h
+static void wDrawClock();
+static void wDrawHeader();
+static void wDrawFooter();
+static void wDrawPageOverview();
+static void wDrawPageBands();
+static void wDrawPageSun();
+static void wDrawPageModes();
+static void wDrawPageLive();
+static void wDrawPageDetails();
+static void wDrawPageInfo();
+static void wDrawPageAbout();
+#endif
 static void drawClock() {
+#if UI_WIDE
+  wDrawClock(); return;
+#endif
   tft.fillRect(196, 0, 124, 26, COL_HDR);   // Uhr beginnt rechts von x=202, links davon steht der Seitenname
   struct tm t;
   char loc[8] = "--:--";
@@ -334,6 +351,9 @@ static void drawClock() {
 }
 
 static void drawHeader() {
+#if UI_WIDE
+  wDrawHeader(); return;
+#endif
   tft.fillRect(0, 0, 320, 26, COL_HDR);
   tft.setFont(&lgfx::fonts::Font4);
   tft.setTextColor(COL_TEXT, COL_HDR);
@@ -399,6 +419,9 @@ static void drawWifiIcon(int cx, int cy, bool ok, int rssi) {
 }
 
 static void drawFooter() {
+#if UI_WIDE
+  wDrawFooter(); return;
+#endif
   tft.fillRect(0, 220, 320, 20, COL_BG);
   tft.setFont(&lgfx::fonts::Font2);
   tft.setTextColor(COL_DIM, COL_BG);
@@ -467,6 +490,9 @@ static void drawTile(int x, int y, int w, int h, const char* label, const String
 }
 
 static void drawPageOverview() {
+#if UI_WIDE
+  wDrawPageOverview(); return;
+#endif
   bool d = haveData;
   drawTile(4,   28,  156, 90, "SFI (Solar Flux)", solar.sfi, d && solar.sfi.length() ? levelSfi(solar.sfi.toInt()) : C_UNK, 1);
   drawTile(160, 28,  156, 90, "K-Index",          solar.k,   d && solar.k.length()   ? levelK(solar.k.toInt())     : C_UNK, 3);
@@ -527,6 +553,9 @@ static String hhmm(time_t t) {
 }
 
 static void drawPageBands() {
+#if UI_WIDE
+  wDrawPageBands(); return;
+#endif
   const int X0 = 40, CW = 34, BW = 28;
   const int YD = 52, YN = 106, BH = 46;
   tft.setFont(&lgfx::fonts::Font2);
@@ -580,6 +609,9 @@ static void drawCentered(const String& t, int cx, int y) {
 
 // Seite Sonne: Bogen mit Sonnen- oder Mondposition, Zeiten, Tageslaenge, Countdown, Grayline
 static void drawPageSun() {
+#if UI_WIDE
+  wDrawPageSun(); return;
+#endif
   const int CX = 160, BASE = 124, R = 96, RN = 22;   // Mitte, Horizont, Radius Tag, Tiefe Nacht
   time_t sr = 0, ss = 0, now = time(nullptr);
   bool have = sunToday(sr, ss);
@@ -700,6 +732,9 @@ static void drawModeBlock(const char* name, bool cw, int y, int bh) {
 }
 
 static void drawPageModes() {
+#if UI_WIDE
+  wDrawPageModes(); return;
+#endif
   const int X0 = 56, CWID = 31;
   tft.setFont(&lgfx::fonts::Font2);
   tft.setTextColor(COL_DIM, COL_BG);
@@ -743,6 +778,9 @@ static Cond liveCond(int i) {
 }
 
 static void drawPageLive() {
+#if UI_WIDE
+  wDrawPageLive(); return;
+#endif
   const int X0 = 8, CW = 34, BW = 26, BASE = 150, HMAX = 100;
   for (int i = 0; i < 9; i++) {
     int cx = X0 + i * CW + CW / 2;
@@ -818,6 +856,9 @@ static void drawDetailCard(int x, int y, const char* label, const String& val, c
 }
 
 static void drawPageDetails() {
+#if UI_WIDE
+  wDrawPageDetails(); return;
+#endif
   bool d = haveData;
   drawDetailCard(4,   30,  "X-Ray (Flares)", solar.xray,  "",     d ? levelXray(solar.xray)   : C_UNK, 1, "ruhig", "leicht erhoeht", "Funkstoerung");
   drawDetailCard(160, 30,  "Sonnenwind",     solar.wind,  "km/s", d ? levelWind(solar.wind)   : C_UNK, 4, "ruhig", "erhoeht", "schnell");
@@ -838,6 +879,9 @@ static void drawInfoRow(int y, const char* label, const String& val, uint16_t co
 }
 
 static void drawPageInfo() {
+#if UI_WIDE
+  wDrawPageInfo(); return;
+#endif
   bool ok = WiFi.status() == WL_CONNECTED;
   String ssid = ok ? WiFi.SSID() : (apActive ? String("Bandampel-Setup") : String("getrennt"));
   if (ssid.length() > 16) ssid = ssid.substring(0, 16);
@@ -860,6 +904,9 @@ static void drawPageInfo() {
 
 // Seite Ueber: Urheber, Lizenz, Kontakt (fest im Code, nicht aenderbar)
 static void drawPageAbout() {
+#if UI_WIDE
+  wDrawPageAbout(); return;
+#endif
   tft.setFont(&lgfx::fonts::Font4);
   tft.setTextColor(COL_TEXT, COL_BG);
   tft.drawString("BANDAMPEL", 8, 28);
@@ -889,6 +936,8 @@ static void drawPageAbout() {
   tft.drawString("HamQSL, NOAA", 196, 188);
   tft.drawString("wspr.live", 196, 204);
 }
+
+#include "ui_wide.h"   // nur bei UI_WIDE 1 wirksam
 
 static void drawAll() {
   tft.fillScreen(COL_BG);

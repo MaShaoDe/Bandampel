@@ -173,4 +173,4 @@ Getestet (Marcel Sauder, 08.12.2026): DevKit mit 4-Zoll-Modul 480 x 320, Treiber
 | LED | GPIO27 |
 | SDO, T_IRQ | offen |
 
-Ohne Lichtsensor `BRIGHT_MODE 0` setzen. Die BOOT-Taste des DevKit (GPIO0) wirkt wie beim CYD. Ist das Bild verdreht, probiere `PANEL_ROT` 0 bis 3.
+Mit `UI_WIDE 1` in `secrets.h` nutzen alle Seiten die ganze Fläche von 480x320 (eigenes Layout in `ui_wide.h`, nur mit `PANEL_ST7796` oder `PANEL_ILI9488`). Ohne `UI_WIDE` bleibt das Bild 320x240 in der Mitte. Der CYD benutzt `ui_wide.h` nicht. Ohne Lichtsensor `BRIGHT_MODE 0` setzen. Die BOOT-Taste des DevKit (GPIO0) wirkt wie beim CYD. Ist das Bild verdreht, probiere `PANEL_ROT` 0 bis 3.
