@@ -396,10 +396,6 @@ static void wDrawPageAbout() {
   tft.drawString("(c) 2026", 12, 110);
   tft.drawString("Marcel Sauder", 12, 136);
   tft.drawString("aka FerienBSD", 12, 162);
-  tft.setTextColor(COL_YELLOW, COL_BG);
-  tft.setTextSize(1.5f);
-  tft.drawString("HE9QCU", 12, 194);
-  tft.setTextSize(1.0f);
 
   tft.qrcode(FW_URL, 300, 40, 160, 3);
   tft.setFont(&lgfx::fonts::Font2);

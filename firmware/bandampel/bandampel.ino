@@ -81,7 +81,7 @@ static const int LDR_PIN  = 34;
 #ifndef LIVE_MINUTES
 #define LIVE_MINUTES 30           // Zeitfenster der Live-Aktivitaet
 #endif
-#define FW_VERSION "1.26.0"         // Firmware-Version (fest im Code)
+#define FW_VERSION "1.26.1"         // Firmware-Version (fest im Code)
 #define FW_URL "https://github.com/MaShaoDe/Bandampel"
 #ifndef PAGE_ABOUT
 #define PAGE_ABOUT 1              // Ueber (Urheber, Lizenz, Kontakt, QR-Code)
@@ -1071,9 +1071,6 @@ static void drawPageAbout() {
   tft.drawString("(c) 2026", 8, 80);
   tft.drawString("Marcel Sauder", 8, 96);
   tft.drawString("aka FerienBSD", 8, 112);
-  tft.setFont(&lgfx::fonts::Font4);
-  tft.setTextColor(COL_YELLOW, COL_BG);
-  tft.drawString("HE9QCU", 8, 130);
 
   tft.qrcode(FW_URL, 190, 28, 120, 3);                       // QR-Code zum GitHub-Projekt
   tft.setFont(&lgfx::fonts::Font2);
