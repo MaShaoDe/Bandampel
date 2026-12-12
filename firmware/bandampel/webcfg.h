@@ -75,7 +75,7 @@ static void webRoot() {
          "</style></head><body>");
   h += "<header><h1>" + he(cfgHostname()) + " <small>" + he(cfg.callsign) + "</small></h1></header>";
   h += F("<nav><button type=button>Status</button><button type=button>Anzeige</button><button type=button>Helligkeit</button>"
-         "<button type=button>WLAN</button><button type=button>Funk</button><button type=button>System</button><button type=button>Über</button></nav>");
+         "<button type=button>WLAN</button><button type=button>Station und Daten</button><button type=button>System</button><button type=button>Über</button></nav>");
   h += "<main><form id=f method=post action=/save onsubmit=\"return confirm('Einstellungen speichern und Gerät neu starten?')\">";
 
   // 1 Status (nur lesen)
@@ -111,6 +111,8 @@ static void webRoot() {
     h += fCheck(lab, "b" + String(i), cfgBandOn(i));
   }
   h += F("</div><small>Gilt für Bands, Mode, WSPR und Bandplan. Ist kein Band gewählt, werden alle gezeigt.</small></div>");
+  h += "<div class=card><h2>Ausrichtung</h2>" + fCheck("Bild um 180° drehen", "flip", cfg.flip);
+  h += F("<small>Für ein Gerät, das auf dem Kopf steht. Gilt nach dem Speichern und Neustart.</small></div>");
   h += "<div class=card><h2>Ablauf und Betriebsart</h2><div class=g>";
   h += fInput("Seitenwechsel (Sekunden)", "automs", String(cfg.autoMs / 1000), "number", "min=2 max=600");
   h += "</div>" + fCheck("SSB zeigen", "ssb", cfg.showSsb) + fCheck("CW zeigen", "cw", cfg.showCw) + fCheck("SSB oben, CW unten", "ssbf", cfg.ssbFirst);
@@ -143,7 +145,7 @@ static void webRoot() {
          "Nach der Suche in das Namensfeld tippen und ein Netz wählen. Beim Ändern eines Namens das Passwort neu eingeben.</small></div>");
   h += "<div class=card><h2>Wiederverbindung</h2>" + fInput("Pause zwischen Versuchen (Sekunden, 5 bis 600)", "wretry", String(cfg.wifiRetryS), "number", "min=5 max=600") + "</div></section>";
 
-  // 5 Funk
+  // 5 Station und Daten
   h += "<section class=tab><div class=card><h2>Station</h2><div class=g>" + fInput("Rufzeichen (Kopfzeile)", "call", cfg.callsign)
      + fInput("Zeitzone (POSIX)", "tz", cfg.tz) + "</div></div>";
   h += "<div class=card><h2>Standort für die Sonnenzeiten</h2><div class=g>" + fInput("Breitengrad", "lat", String(cfg.sunLat, 3)) + fInput("Längengrad", "lon", String(cfg.sunLon, 3)) + "</div></div>";
@@ -253,6 +255,7 @@ static void webSave() {
   cfg.showSsb = argOn("ssb");   cfg.showCw = argOn("cw");
   cfg.ssbFirst = argOn("ssbf"); cfg.pSun = argOn("pSu"); cfg.pInfo = argOn("pIn"); cfg.pAbout = argOn("pAb");
   cfg.pPlan = argOn("pPl");
+  cfg.flip = argOn("flip");
   int bm = 0;
   for (int i = 0; i < CFG_BANDS; i++) if (argOn(("b" + String(i)).c_str())) bm |= 1 << i;
   cfg.bandMask = bm;

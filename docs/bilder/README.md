@@ -22,8 +22,8 @@ Hier liegen die Fotos und Bildschirmfotos. Die Namen sind im [Benutzerhandbuch](
 | `12_web_anzeige.png` | Web-Menü, Reiter Anzeige |
 | `13_web_helligkeit.png` | Web-Menü, Reiter Helligkeit |
 | `14_web_wlan.png` | Web-Menü, Reiter WLAN |
-| `15_web_funk.png` | Web-Menü, Reiter Funk (oben) |
-| `15_web_funk_2.png` | Web-Menü, Reiter Funk (unten) |
+| `15_web_funk.png` | Web-Menü, Reiter Station und Daten (oben, Dateiname alt) |
+| `15_web_funk_2.png` | Web-Menü, Reiter Station und Daten (unten, Dateiname alt) |
 | `16_web_system.png` | Web-Menü, Reiter System |
 | `18_web_ueber.png` | Web-Menü, Reiter Über |
 | `17_boot_countdown.jpg` | |

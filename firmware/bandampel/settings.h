@@ -45,6 +45,7 @@ struct Cfg {
   int     pageOrder[CFG_PAGES];    // Position je Seite (1 bis CFG_PAGES), Index = PageId
   int     bandMask;                // Bit je Band, Reihenfolge wie BAND_LABELS (Bit 9 = 11 m CB, nur Seite Bandplan)
   bool    showSsb, showCw, ssbFirst;
+  bool    flip;                    // Bild um 180 Grad gedreht (Geraet steht auf dem Kopf)
   int     autoMs;
   // Helligkeit und Nachtmodus
   int     brightMode;              // 0 fest, 1 Tag/Nacht mit Schwelle, 2 stufenlos
@@ -84,6 +85,7 @@ static void cfgDefaults() {
   cfg.bandMask = BAND_MASK_DEFAULT;
   cfg.showSsb = SHOW_SSB; cfg.showCw = SHOW_CW; cfg.ssbFirst = SSB_FIRST; 
   cfg.autoMs = AUTO_PAGE_MS;
+  cfg.flip = (ROTATION == 3);
   cfg.brightMode = BRIGHT_MODE; cfg.brightPct = BRIGHT_DAY_PCT; cfg.brightNightPct = BRIGHT_NIGHT_PCT;
   cfg.ldrBright = LDR_BRIGHT; cfg.ldrDark = LDR_DARK;
   cfg.ldrThreshold = LDR_THRESHOLD; cfg.ldrHyst = LDR_HYST; cfg.ldrNightHigh = LDR_NIGHT_IS_HIGH;
@@ -158,6 +160,7 @@ static void cfgLoad() {
   cfg.showSsb = p.getBool("ssb", cfg.showSsb);       cfg.showCw = p.getBool("cw", cfg.showCw);
   cfg.ssbFirst = p.getBool("ssbf", cfg.ssbFirst);    cfg.pSun = p.getBool("pSu", cfg.pSun); cfg.pInfo = p.getBool("pIn", cfg.pInfo); cfg.pAbout = p.getBool("pAb", cfg.pAbout);
   cfg.pPlan = p.getBool("pPl", cfg.pPlan);
+  cfg.flip = p.getBool("flip", cfg.flip);
   cfg.bandMask = p.getInt("bmask", cfg.bandMask);
   for (int i = 0; i < CFG_PAGES; i++) cfg.pageOrder[i] = p.getInt((String("ord") + i).c_str(), cfg.pageOrder[i]);
   cfg.autoMs = p.getInt("automs", cfg.autoMs);
@@ -193,6 +196,7 @@ static void cfgSave() {
   p.putBool("ssb", cfg.showSsb);   p.putBool("cw", cfg.showCw);
   p.putBool("ssbf", cfg.ssbFirst); p.putBool("pSu", cfg.pSun); p.putBool("pIn", cfg.pInfo); p.putBool("pAb", cfg.pAbout);
   p.putBool("pPl", cfg.pPlan);
+  p.putBool("flip", cfg.flip);
   p.putInt("bmask", cfg.bandMask);
   for (int i = 0; i < CFG_PAGES; i++) p.putInt((String("ord") + i).c_str(), cfg.pageOrder[i]);
   p.putInt("automs", cfg.autoMs);

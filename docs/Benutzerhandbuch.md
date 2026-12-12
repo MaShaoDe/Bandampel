@@ -213,7 +213,7 @@ AUTO ist der Normalzustand: Die Seiten wechseln alle 10 Sekunden (einstellbar). 
 1. **Strom anschliessen:** USB-C oder Micro-USB, ein normales Handy-Netzteil genügt.
 2. **WLAN:** Hat dir jemand das Gerät fertig eingerichtet, verbindet es sich selbst. Das WLAN-Symbol in der Fusszeile wird grün.
 3. **Noch kein WLAN eingetragen?** Dann öffnet das Gerät nach etwa 60 Sekunden ein eigenes WLAN namens **«Bandampel-Setup»**. Verbinde dein Handy damit, öffne im Browser `http://192.168.4.1` und trage im Reiter «WLAN» dein Netz ein (Kapitel 6).
-4. **Rufzeichen eintragen:** Reiter «Funk». Fertig.
+4. **Rufzeichen eintragen:** Reiter «Station und Daten». Fertig.
 
 Die Bandampel unterstützt nur **2,4 GHz**. Dein Router kann beides, aber das Gerät sieht nur 2,4 GHz. Beim iPhone-Hotspot musst du «Kompatibilität maximieren» einschalten, sonst sendet der Hotspot auf 5 GHz und die Bandampel findet ihn nicht.
 
@@ -244,6 +244,7 @@ Nur zum Anschauen: WLAN, IP, Signal, Version, Name im Netz, Alter der Daten, Lau
 - **Bänder anzeigen:** Pro Band ein Häkchen (160 m bis 10 m, dazu 11 m CB nur für die Seite Bandplan). Wer nur 40 m und 20 m sehen will, schaltet die anderen ab. Gilt für die Seiten Bands, Mode, WSPR und Bandplan. Ist kein Band gewählt, werden alle gezeigt.
 - **Seitenwechsel:** Wie viele Sekunden jede Seite im AUTO-Modus steht.
 - **SSB, CW:** Zeigen oder verstecken, und welche Betriebsart oben steht.
+- **Ausrichtung:** «Bild um 180° drehen», wenn das Gerät auf dem Kopf steht. Gilt nach dem Speichern und Neustart. Hochformat gibt es nicht.
 
 ![Reiter Anzeige](bilder/12_web_anzeige.png)
 
@@ -264,15 +265,15 @@ Nur zum Anschauen: WLAN, IP, Signal, Version, Name im Netz, Alter der Daten, Lau
 
 ![Reiter WLAN](bilder/14_web_wlan.png)
 
-### Reiter «Funk»
+### Reiter «Station und Daten»
 
 - **Rufzeichen:** Erscheint in der Kopfzeile.
 - **Zeitzone:** Standard ist Zürich mit automatischer Sommerzeit.
 - **Standort:** Breite und Länge für die Sonnenzeiten.
 - **WSPR-Seite:** Region (Locator-Felder), Zeitfenster und die Farbschwellen für jedes Band. Daneben steht die aktuelle Zahl, damit du die Schwellen nach Gefühl einstellen kannst.
 
-![Reiter Funk](bilder/15_web_funk.png)
-![Reiter Funk, unterer Teil](bilder/15_web_funk_2.png)
+![Reiter Station und Daten](bilder/15_web_funk.png)
+![Reiter Station und Daten, unterer Teil](bilder/15_web_funk_2.png)
 
 ### Reiter «System»
 
@@ -346,7 +347,7 @@ Die Quelle HamQSL aktualisiert sich alle paar Stunden. «Daten vor 3 h» ist nor
 Sie holt sich ihre Daten alle 15 Minuten, nach dem Start dauert es etwas. Ist die Region falsch eingestellt, fehlen die Meldungen. Standard ist JN und JO.
 
 **Die Uhrzeit stimmt nicht.**
-Die Zeit kommt aus dem Internet und braucht WLAN. Zeitzone im Reiter «Funk» prüfen.
+Die Zeit kommt aus dem Internet und braucht WLAN. Zeitzone im Reiter «Station und Daten» prüfen.
 
 **Ich komme nicht ins Menü.**
 Läuft das Gerät im gleichen WLAN? Die IP von der Seite «Info» probieren. Das Handy darf nicht im Mobilfunk-Modus sein. Als Letztes: BOOT-Taste 10 Sekunden halten (Kapitel 8).
