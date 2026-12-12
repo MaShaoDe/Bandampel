@@ -11,7 +11,7 @@ Es gibt 2 Varianten mit derselben Firmware:
 | | CYD 2,8 Zoll | 4 Zoll |
 |---|---|---|
 | Hardware | Fertiges Board «ESP32-2432S028» | ESP32 DevKit mit 4-Zoll-Display (ST7796) |
-| Aufwand | Einstecken und flashen | 10 Drähte verbinden und flashen |
+| Aufwand | Einstecken und flashen | 12 Drähte verbinden und flashen |
 | Bild | 320 x 240 | 480 x 320 |
 
 ## So sieht es aus
@@ -31,7 +31,7 @@ Danach [Einrichten](docs/Einrichten.md): WLAN, Rufzeichen, Seiten. Ein 3D-gedruc
 
 ## Was sie kann
 
-- Bis zu 10 Seiten, automatischer Wechsel oder per Touch: Solar, Space Wx, Greyline, Bands, Mode, WSPR, Info, About, dazu optional Bandplan (SSB-Bereiche) und Baken (NCDXF).
+- Bis zu 10 Seiten, automatischer Wechsel, beim CYD auch per Touch: Solar, Space Wx, Greyline, Bands, Mode, WSPR, Info, About, dazu optional Bandplan (SSB-Bereiche) und Baken (NCDXF).
 - Bandprognose 80 m bis 10 m, Tag und Nacht, getrennt für SSB und CW.
 - Live-Aktivität aus gemessenen WSPR-Spots, auch für 160 m.
 - Sonnenseite mit Auf- und Untergang, Tageslänge und Grayline.
