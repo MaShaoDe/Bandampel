@@ -17,7 +17,7 @@ Die aktuelle Version steht im [CHANGELOG.md](CHANGELOG.md). Die Firmware läuft 
 | 3 | 3D-gedrucktes Gehäuse als Komplettlösung | geplant |
 | 4 | Eigene Trägerplatine «Bandampel Neo» (Drehgeber, Entlastung der Stecker) | offen |
 
-Der aktuelle Stand steht in [STATUS.md](STATUS.md).
+Der aktuelle Stand steht in [STATUS.md](docs/projekt/STATUS.md).
 
 ## So sieht es aus
 

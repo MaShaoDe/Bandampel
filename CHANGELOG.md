@@ -4,10 +4,11 @@
 
 Alle Versionen von Bandampel (CYD-Ausführung), neueste zuerst. Die Zeiten sind UTC.
 
-Zählung: Eine neue Funktion erhöht die mittlere Zahl (1.5.0 zu 1.6.0). Eine Fehlerbehebung, eine kleine Anpassung oder reine Doku erhöht die letzte Zahl (1.5.0 zu 1.5.1). Jeder gemergte Pull Request bekommt eine Version, ausser dem Projektgerüst (PR 1: CLAUDE.md und STATUS.md). Die Version steht in `bandampel.ino` (`FW_VERSION`) und wird auf der Seite «Über» und im Web-Menü angezeigt. Alle Versionen entstanden am 18.11.2026 und sind nachträglich in der Reihenfolge der Merges nummeriert. Tag und Release `v1.x.y` liegen auf dem jeweiligen Merge-Commit. Marcel Sauder legt sie mit `tools/releases_anlegen.sh` an (Claude darf in der Sitzung keine Releases anlegen).
+Zählung: Eine neue Funktion erhöht die mittlere Zahl (1.5.0 zu 1.6.0). Eine Fehlerbehebung, eine kleine Anpassung oder reine Doku erhöht die letzte Zahl (1.5.0 zu 1.5.1). Jeder gemergte Pull Request bekommt eine Version, ausser dem Projektgerüst (PR 1: CLAUDE.md und STATUS.md). Die Version steht in `bandampel.ino` (`FW_VERSION`) und wird auf der Seite «Über» und im Web-Menü angezeigt. Alle Versionen entstanden am 18.11.2026 und sind nachträglich in der Reihenfolge der Merges nummeriert. Tag und Release `v1.x.y` liegen auf dem jeweiligen Merge-Commit. Marcel Sauder legt sie mit `docs/projekt/releases_anlegen.sh` an (Claude darf in der Sitzung keine Releases anlegen).
 
 | Version | Gemergt | PR | Inhalt |
 |---|---|---|---|
+| 1.26.3 | 2026-12-12 | #73 | Aufräumen: STATUS.md und releases_anlegen.sh liegen jetzt in docs/projekt/. Nur Doku, nicht kompiliert und nicht am Gerät getestet |
 | 1.26.2 | 2026-12-12 | #72 | STATUS: 1.26.1 am CYD und am 4 Zoll getestet, offene Punkte nachgeführt |
 | 1.26.1 | 2026-12-12 | #71 | About-Seite ohne gelbes Rufzeichen, nur «Marcel Sauder aka FerienBSD». Nicht kompiliert und nicht am Gerät getestet |
 | 1.26.0 | 2026-12-12 | #70 | Kopf- und Fusszeile: Seitenname gross links in der Kopfzeile, Rufzeichen klein in der Fusszeile. Nicht kompiliert und nicht am Gerät getestet |
