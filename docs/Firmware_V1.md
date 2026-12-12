@@ -14,7 +14,7 @@ cp secrets.h.example secrets.h   # WLAN-Daten eintragen
 
 ## Bauen und hochladen
 
-Diese Seite beschreibt den Weg mit `arduino-cli`. Mit der Arduino IDE (mit Maus) geht es auch, siehe [Nachbauen.md](Nachbauen.md).
+Diese Seite beschreibt den Weg mit `arduino-cli`. Mit der Arduino IDE (mit Maus) geht es auch, siehe [Flashen.md](Flashen.md).
 
 ```bash
 arduino-cli compile firmware/bandampel && arduino-cli upload -p /dev/cu.wchusbserial110 firmware/bandampel
@@ -145,7 +145,7 @@ Ist das Web-Menü nicht erreichbar oder sind falsche Werte gespeichert (zum Beis
 
 ## Fertige .bin für den Release
 
-Für Nachbauer ohne Entwicklungsumgebung (siehe `Nachbauen.md`, Kapitel 4c) liegt zu jedem Release eine Datei `bandampel.ino.merged.bin` (für das Standard-Board mit ILI9341, etwa 4 MB). Ungetestet, so wird sie gebaut:
+Für Nachbauer ohne Entwicklungsumgebung (siehe `Flashen.md`, Kapitel 4c) liegt zu jedem Release eine Datei `bandampel.ino.merged.bin` (für das Standard-Board mit ILI9341, etwa 4 MB). Ungetestet, so wird sie gebaut:
 
 1. Eine `secrets.h` aus `secrets.h.example` verwenden, ohne eigene WLAN-Daten und ohne Rufzeichen. Die Datei wird in die `.bin` einkompiliert. Eine private `secrets.h` darf nie in eine veröffentlichte `.bin` gelangen.
 2. `arduino-cli compile --export-binaries` im Ordner `firmware/bandampel`. Die Datei `bandampel.ino.merged.bin` liegt dann unter `build/` (Ordner in der `.gitignore`).
