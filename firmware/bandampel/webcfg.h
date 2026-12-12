@@ -49,7 +49,7 @@ static void webRoot() {
   if (!webAuth()) return;
   bool ok = WiFi.status() == WL_CONNECTED;
   String h;
-  h.reserve(14000);
+  h.reserve(17000);
   h += F("<!DOCTYPE html><html lang=de><head><meta charset=utf-8>"
          "<meta name=viewport content='width=device-width,initial-scale=1'><title>Bandampel</title><style>"
          "*{box-sizing:border-box}body{margin:0;font:16px/1.4 system-ui,sans-serif;background:#0b0f18;color:#e8ecf4;padding-bottom:84px}"
@@ -98,8 +98,20 @@ static void webRoot() {
   h += "<section class=tab><div class=card><h2>Seiten</h2><div class=g>";
   h += fCheck("Solar (Übersicht)", "pOv", cfg.pOverview) + fCheck("Greyline (Sonne)", "pSu", cfg.pSun) + fCheck("Bands (Prognose)", "pFc", cfg.pForecast)
      + fCheck("Mode (SSB, CW)", "pMo", cfg.pModes) + fCheck("WSPR (Aktivität)", "pLi", cfg.pLive) + fCheck("Space Wx (Details)", "pDe", cfg.pDetails)
-     + fCheck("Info (WLAN, IP)", "pIn", cfg.pInfo) + fCheck("About (Lizenz, QR-Code)", "pAb", cfg.pAbout);
-  h += "</div><small>Der Name steht auf dem Display in der Kopfzeile neben dem Rufzeichen.</small></div><div class=card><h2>Ablauf und Betriebsart</h2><div class=g>";
+     + fCheck("Info (WLAN, IP)", "pIn", cfg.pInfo) + fCheck("About (Lizenz, QR-Code)", "pAb", cfg.pAbout)
+     + fCheck("Bandplan (SSB-Bereiche)", "pPl", cfg.pPlan);
+  h += "</div><small>Der Name steht auf dem Display in der Kopfzeile neben dem Rufzeichen.</small></div>";
+  h += "<div class=card><h2>Reihenfolge</h2><div class=g>";
+  for (int i = 0; i < CFG_PAGES; i++)
+    h += fInput(String(PAGE_NAMES[i]) + " (Position)", "o" + String(i), String(cfg.pageOrder[i]), "number", "min=1 max=9");
+  h += F("</div><small>Position 1 bis 9. Nur eingeschaltete Seiten erscheinen. Bei gleicher Zahl gilt die bisherige Reihenfolge.</small></div>");
+  h += "<div class=card><h2>Bänder anzeigen</h2><div class=g>";
+  for (int i = 0; i < CFG_BANDS; i++) {
+    String lab = (i == CFG_BANDS - 1) ? String("11 m CB (nur Bandplan)") : String(BAND_LABELS[i]) + " m";
+    h += fCheck(lab, "b" + String(i), cfgBandOn(i));
+  }
+  h += F("</div><small>Gilt für Bands, Mode, WSPR und Bandplan. Ist kein Band gewählt, werden alle gezeigt.</small></div>");
+  h += "<div class=card><h2>Ablauf und Betriebsart</h2><div class=g>";
   h += fInput("Seitenwechsel (Sekunden)", "automs", String(cfg.autoMs / 1000), "number", "min=2 max=600");
   h += "</div>" + fCheck("SSB zeigen", "ssb", cfg.showSsb) + fCheck("CW zeigen", "cw", cfg.showCw) + fCheck("SSB oben, CW unten", "ssbf", cfg.ssbFirst);
   h += "</div></section>";
@@ -172,6 +184,7 @@ static void webRoot() {
          "Der Urhebervermerk muss erhalten bleiben.</small></div>"
          "<div class=card><h2>Datenquellen</h2>"
          "<small>Sonnen- und Bandwerte: HamQSL (hamqsl.com, N0NBH) mit Daten von NOAA. Live-Aktivität: wspr.live (WSPR-Spots). "
+         "Bandplan: IARU Region 1 HF Band Plan (gültig ab 16.10.2020). "
          "Vielen Dank an die Betreiber. Die Daten werden höchstens alle 15 bis 30 Minuten abgefragt.</small></div>"
          "<div class=card><h2>Verwendete Software</h2>"
          "<small>LovyanGFX (Anzeige) und das ESP32-Arduino-Paket von Espressif, jeweils unter ihren eigenen Open-Source-Lizenzen. "
@@ -239,6 +252,11 @@ static void webSave() {
   cfg.pLive = argOn("pLi");     cfg.pDetails = argOn("pDe");
   cfg.showSsb = argOn("ssb");   cfg.showCw = argOn("cw");
   cfg.ssbFirst = argOn("ssbf"); cfg.pSun = argOn("pSu"); cfg.pInfo = argOn("pIn"); cfg.pAbout = argOn("pAb");
+  cfg.pPlan = argOn("pPl");
+  int bm = 0;
+  for (int i = 0; i < CFG_BANDS; i++) if (argOn(("b" + String(i)).c_str())) bm |= 1 << i;
+  cfg.bandMask = bm;
+  for (int i = 0; i < CFG_PAGES; i++) cfg.pageOrder[i] = web.arg("o" + String(i)).toInt();
   cfg.autoMs = web.arg("automs").toInt() * 1000;
   cfg.sunLat = web.arg("lat").toFloat(); cfg.sunLon = web.arg("lon").toFloat();
   cfg.brightMode = web.arg("bmode").toInt();

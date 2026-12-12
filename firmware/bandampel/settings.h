@@ -7,6 +7,15 @@
 #include <Preferences.h>
 
 #define CFG_MAX_WIFI 5
+#define CFG_PAGES 9          // Anzahl Seiten (PageId in bandampel.ino)
+#define CFG_BANDS 10         // Anzahl Baender in BAND_LABELS
+
+// Baender fuer die Bandauswahl im Web-Menue. "CB" = 11 m Band (CB-Funk), nur auf der Seite Bandplan.
+static const char* const BAND_LABELS[CFG_BANDS] = { "160", "80", "40", "30", "20", "17", "15", "12", "10", "CB" };
+#define BAND_MASK_DEFAULT 0x1FF   // 160 bis 10 m an, CB aus
+
+// Standard-Position der Seiten (Index = PageId): Solar 1, Greyline 2, Bands 3, Mode 4, Bandplan 5, WSPR 6, Space Wx 7, Info 8, About 9
+static const int PAGE_ORDER_DEF[CFG_PAGES] = { 1, 3, 4, 6, 7, 2, 8, 9, 5 };
 
 #ifndef TZ_DEFAULT
 #define TZ_DEFAULT "CET-1CEST,M3.5.0,M10.5.0/3"   // Zuerich: MEZ/MESZ mit Sommerzeit
@@ -32,7 +41,9 @@ struct Cfg {
   int     wifiCount;
   int     wifiRetryS;              // Pause zwischen WLAN-Versuchen (Sekunden)
   // Seiten
-  bool    pOverview, pForecast, pModes, pLive, pDetails, pSun, pInfo, pAbout;
+  bool    pOverview, pForecast, pModes, pLive, pDetails, pSun, pInfo, pAbout, pPlan;
+  int     pageOrder[CFG_PAGES];    // Position je Seite (1 bis CFG_PAGES), Index = PageId
+  int     bandMask;                // Bit je Band, Reihenfolge wie BAND_LABELS (Bit 9 = 11 m CB, nur Seite Bandplan)
   bool    showSsb, showCw, ssbFirst;
   int     autoMs;
   // Helligkeit und Nachtmodus
@@ -68,6 +79,9 @@ static void cfgDefaults() {
   }
   cfg.pOverview = PAGE_OVERVIEW; cfg.pForecast = PAGE_FORECAST; cfg.pModes = PAGE_MODES;
   cfg.pLive = PAGE_LIVE;         cfg.pDetails = PAGE_DETAILS;   cfg.pSun = PAGE_SUN; cfg.pInfo = PAGE_INFO; cfg.pAbout = PAGE_ABOUT;
+  cfg.pPlan = PAGE_PLAN;
+  for (int i = 0; i < CFG_PAGES; i++) cfg.pageOrder[i] = PAGE_ORDER_DEF[i];
+  cfg.bandMask = BAND_MASK_DEFAULT;
   cfg.showSsb = SHOW_SSB; cfg.showCw = SHOW_CW; cfg.ssbFirst = SSB_FIRST; 
   cfg.autoMs = AUTO_PAGE_MS;
   cfg.brightMode = BRIGHT_MODE; cfg.brightPct = BRIGHT_DAY_PCT; cfg.brightNightPct = BRIGHT_NIGHT_PCT;
@@ -83,6 +97,8 @@ static void cfgSanitize() {
   cfg.unit = constrain(cfg.unit, 1, 999);
   cfg.wifiRetryS = constrain(cfg.wifiRetryS, 5, 600);
   cfg.autoMs = constrain(cfg.autoMs, 2000, 600000);
+  for (int i = 0; i < CFG_PAGES; i++) cfg.pageOrder[i] = constrain(cfg.pageOrder[i], 1, CFG_PAGES);
+  cfg.bandMask &= (1 << CFG_BANDS) - 1;
   cfg.brightMode = constrain(cfg.brightMode, 0, 2);
   cfg.brightPct = constrain(cfg.brightPct, 5, 100);
   cfg.brightNightPct = constrain(cfg.brightNightPct, 5, 100);
@@ -103,6 +119,13 @@ static void cfgSanitize() {
   }
   cfg.liveFields = f.length() ? f : String(LIVE_FIELDS);
 }
+
+// Bandauswahl: Index des Bandes in BAND_LABELS, -1 wenn unbekannt
+static int cfgBandIndex(const char* label) {
+  for (int i = 0; i < CFG_BANDS; i++) if (strcmp(BAND_LABELS[i], label) == 0) return i;
+  return -1;
+}
+static bool cfgBandOn(int i) { return i >= 0 && i < CFG_BANDS && ((cfg.bandMask >> i) & 1); }
 
 static String cfgHostname() {
   char b[20];
@@ -131,6 +154,9 @@ static void cfgLoad() {
   cfg.pDetails = p.getBool("pDe", cfg.pDetails);
   cfg.showSsb = p.getBool("ssb", cfg.showSsb);       cfg.showCw = p.getBool("cw", cfg.showCw);
   cfg.ssbFirst = p.getBool("ssbf", cfg.ssbFirst);    cfg.pSun = p.getBool("pSu", cfg.pSun); cfg.pInfo = p.getBool("pIn", cfg.pInfo); cfg.pAbout = p.getBool("pAb", cfg.pAbout);
+  cfg.pPlan = p.getBool("pPl", cfg.pPlan);
+  cfg.bandMask = p.getInt("bmask", cfg.bandMask);
+  for (int i = 0; i < CFG_PAGES; i++) cfg.pageOrder[i] = p.getInt((String("ord") + i).c_str(), cfg.pageOrder[i]);
   cfg.autoMs = p.getInt("automs", cfg.autoMs);
   cfg.brightMode = p.getInt("bmode", cfg.brightMode);
   cfg.brightPct = p.getInt("bp", cfg.brightPct);     cfg.brightNightPct = p.getInt("bnp", cfg.brightNightPct);
@@ -163,6 +189,9 @@ static void cfgSave() {
   p.putBool("pLi", cfg.pLive);     p.putBool("pDe", cfg.pDetails);
   p.putBool("ssb", cfg.showSsb);   p.putBool("cw", cfg.showCw);
   p.putBool("ssbf", cfg.ssbFirst); p.putBool("pSu", cfg.pSun); p.putBool("pIn", cfg.pInfo); p.putBool("pAb", cfg.pAbout);
+  p.putBool("pPl", cfg.pPlan);
+  p.putInt("bmask", cfg.bandMask);
+  for (int i = 0; i < CFG_PAGES; i++) p.putInt((String("ord") + i).c_str(), cfg.pageOrder[i]);
   p.putInt("automs", cfg.autoMs);
   p.putInt("bmode", cfg.brightMode);
   p.putInt("bp", cfg.brightPct);   p.putInt("bnp", cfg.brightNightPct);

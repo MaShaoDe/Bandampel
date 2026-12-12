@@ -25,7 +25,7 @@ Das Gerät holt sich die Daten selbst aus dem Internet (über dein WLAN oder den
 
 ## 2. Was kann sie?
 
-- **8 Seiten**, die automatisch durchlaufen oder per Fingertipp wechseln.
+- **8 Seiten**, die automatisch durchlaufen oder per Fingertipp wechseln, dazu die optionale Seite **Bandplan** (SSB-Bereiche je Band). Seiten, Reihenfolge und Bänder lassen sich im Web-Menü einstellen.
 - **Prognose für 8 Bänder** (80 m bis 10 m), getrennt für Tag und Nacht, als Farbbalken.
 - **Prognose für SSB und CW** (Sprechfunk und Morsen samt Digital wie FT8), jeweils Tag und Nacht.
 - **WSPR-Seite (Live-Aktivität)**: Was gerade wirklich auf den Bändern los ist, gemessen aus WSPR-Meldungen, auch für 160 m.
@@ -170,6 +170,24 @@ Version, Urheber, Lizenzen, Datenquellen und ein **QR-Code**, der direkt zum Pro
 
 ![Seite About](bilder/09_ueber.jpg)
 
+### Seite 9: Bandplan (optional)
+
+Standardmässig aus. Im Web-Menü (Reiter «Anzeige») einschalten. Die Seite zeigt je Band den SSB-Bereich nach dem IARU Region 1 Bandplan (gültig ab 16.10.2020) und das übliche Seitenband (unter 10 MHz LSB, darüber USB). Die Werte sind fest im Gerät, es gibt keinen Datenabruf. Welche Bänder erscheinen, bestimmt die Bandauswahl.
+
+| Band | SSB-Bereich (MHz) | Seitenband |
+|---|---|---|
+| 160 m | 1.843 bis 2.000 | LSB |
+| 80 m | 3.600 bis 3.800 | LSB |
+| 40 m | 7.060 bis 7.200 | LSB |
+| 20 m | 14.125 bis 14.350 | USB |
+| 17 m | 18.120 bis 18.168 | USB |
+| 15 m | 21.151 bis 21.450 | USB |
+| 12 m | 24.940 bis 24.990 | USB |
+| 10 m | 28.320 bis 29.000 | USB |
+| 11 m CB (zuschaltbar) | 26.965 bis 27.405, 40 Kanäle (CEPT) | |
+
+Hinweise: 30 m hat in Region 1 keine SSB-Telefonie und fehlt deshalb. Der Bandplan ist eine Empfehlung («proposed usage») und keine Rechtsgrundlage, für das Senden gelten die Vorschriften des BAKOM. Die CB-Werte stammen aus Angaben von USKA und BAKOM und sind nicht geprüft. Die Startwerte von 17 m, 15 m und 12 m liegen knapp über den Bakenkanälen (18.110, 21.150, 24.930 MHz), dort senden nur Baken.
+
 ---
 
 ## 4. Bedienen
@@ -221,7 +239,9 @@ Nur zum Anschauen: WLAN, IP, Signal, Version, Name im Netz, Alter der Daten, Lau
 
 ### Reiter «Anzeige»
 
-- **Seiten:** Jede Seite lässt sich einzeln ausschalten. Wer Space Wx nicht braucht, schaltet die Seite ab.
+- **Seiten:** Jede Seite lässt sich einzeln ausschalten. Wer Space Wx nicht braucht, schaltet die Seite ab. Die Seite Bandplan ist standardmässig aus.
+- **Reihenfolge:** Pro Seite eine Position von 1 bis 9. Nur eingeschaltete Seiten erscheinen. Bei gleicher Zahl gilt die bisherige Reihenfolge.
+- **Bänder anzeigen:** Pro Band ein Häkchen (160 m bis 10 m, dazu 11 m CB nur für die Seite Bandplan). Wer nur 40 m und 20 m sehen will, schaltet die anderen ab. Gilt für die Seiten Bands, Mode, WSPR und Bandplan. Ist kein Band gewählt, werden alle gezeigt.
 - **Seitenwechsel:** Wie viele Sekunden jede Seite im AUTO-Modus steht.
 - **SSB, CW:** Zeigen oder verstecken, und welche Betriebsart oben steht.
 
