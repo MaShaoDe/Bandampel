@@ -866,24 +866,24 @@ static void drawPagePlan() {
   for (int i = 0; i < CFG_BANDS; i++) if (PLAN_ROWS[i].range && cfgBandOn(i)) idx[n++] = i;
   if (n == 0) for (int i = 0; i < CFG_BANDS - 1; i++) if (PLAN_ROWS[i].range) idx[n++] = i;   // Auswahl leer: alle Amateurbaender
 #if UI_WIDE
-  const int W = 480, TOP = 34, BOT = 292, XR = 120, MAXROW = 32;
+  const int PL_W = 480, PL_TOP = 34, PL_BOT = 292, PL_XR = 120, PL_MAXROW = 32;
   tft.setFont(&lgfx::fonts::Font4);
 #else
-  const int W = 320, TOP = 30, BOT = 210, XR = 70, MAXROW = 22;
+  const int PL_W = 320, PL_TOP = 30, PL_BOT = 210, PL_XR = 70, PL_MAXROW = 22;
   tft.setFont(&lgfx::fonts::Font2);
 #endif
-  int rowH = (BOT - TOP) / n;
-  if (rowH > MAXROW) rowH = MAXROW;
+  int rowH = (PL_BOT - PL_TOP) / n;
+  if (rowH > PL_MAXROW) rowH = PL_MAXROW;
   int fh = tft.fontHeight();
   for (int k = 0; k < n; k++) {
     const PlanRow& r = PLAN_ROWS[idx[k]];
-    int y = TOP + k * rowH + (rowH - fh) / 2;
+    int y = PL_TOP + k * rowH + (rowH - fh) / 2;
     tft.setTextColor(COL_YELLOW, COL_BG);
     tft.drawString(r.label, 8, y);
     tft.setTextColor(COL_TEXT, COL_BG);
-    tft.drawString(r.range, XR, y);
+    tft.drawString(r.range, PL_XR, y);
     tft.setTextColor(COL_DIM, COL_BG);
-    tft.drawString(r.mode, W - 8 - tft.textWidth(r.mode), y);
+    tft.drawString(r.mode, PL_W - 8 - tft.textWidth(r.mode), y);
   }
 }
 
