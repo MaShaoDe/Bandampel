@@ -99,12 +99,12 @@ static void webRoot() {
   h += fCheck("Solar (Übersicht)", "pOv", cfg.pOverview) + fCheck("Greyline (Sonne)", "pSu", cfg.pSun) + fCheck("Bands (Prognose)", "pFc", cfg.pForecast)
      + fCheck("Mode (SSB, CW)", "pMo", cfg.pModes) + fCheck("WSPR (Aktivität)", "pLi", cfg.pLive) + fCheck("Space Wx (Details)", "pDe", cfg.pDetails)
      + fCheck("Info (WLAN, IP)", "pIn", cfg.pInfo) + fCheck("About (Lizenz, QR-Code)", "pAb", cfg.pAbout)
-     + fCheck("Bandplan (SSB-Bereiche)", "pPl", cfg.pPlan);
+     + fCheck("Bandplan (SSB-Bereiche)", "pPl", cfg.pPlan) + fCheck("Baken (NCDXF)", "pBe", cfg.pBeacon);
   h += "</div><small>Der Name steht auf dem Display in der Kopfzeile neben dem Rufzeichen.</small></div>";
   h += "<div class=card><h2>Reihenfolge</h2><div class=g>";
   for (int i = 0; i < CFG_PAGES; i++)
-    h += fInput(String(PAGE_NAMES[i]) + " (Position)", "o" + String(i), String(cfg.pageOrder[i]), "number", "min=1 max=9");
-  h += F("</div><small>Position 1 bis 9. Nur eingeschaltete Seiten erscheinen. Bei gleicher Zahl gilt die bisherige Reihenfolge.</small></div>");
+    h += fInput(String(PAGE_NAMES[i]) + " (Position)", "o" + String(i), String(cfg.pageOrder[i]), "number", "min=1 max=10");
+  h += F("</div><small>Position 1 bis 10. Nur eingeschaltete Seiten erscheinen. Bei gleicher Zahl gilt die bisherige Reihenfolge.</small></div>");
   h += "<div class=card><h2>Bänder anzeigen</h2><div class=g>";
   for (int i = 0; i < CFG_BANDS; i++) {
     String lab = (i == CFG_BANDS - 1) ? String("11 m CB (nur Bandplan)") : String(BAND_LABELS[i]) + " m";
@@ -255,6 +255,7 @@ static void webSave() {
   cfg.showSsb = argOn("ssb");   cfg.showCw = argOn("cw");
   cfg.ssbFirst = argOn("ssbf"); cfg.pSun = argOn("pSu"); cfg.pInfo = argOn("pIn"); cfg.pAbout = argOn("pAb");
   cfg.pPlan = argOn("pPl");
+  cfg.pBeacon = argOn("pBe");
   cfg.flip = argOn("flip");
   int bm = 0;
   for (int i = 0; i < CFG_BANDS; i++) if (argOn(("b" + String(i)).c_str())) bm |= 1 << i;
