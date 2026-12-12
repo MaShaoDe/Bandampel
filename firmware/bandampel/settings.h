@@ -14,8 +14,8 @@
 static const char* const BAND_LABELS[CFG_BANDS] = { "160", "80", "40", "30", "20", "17", "15", "12", "10", "CB" };
 #define BAND_MASK_DEFAULT 0x1FF   // 160 bis 10 m an, CB aus
 
-// Standard-Position der Seiten (Index = PageId): Solar 1, Greyline 2, Bands 3, Mode 4, Bandplan 5, WSPR 6, Space Wx 7, Info 8, About 9
-static const int PAGE_ORDER_DEF[CFG_PAGES] = { 1, 3, 4, 6, 7, 2, 8, 9, 5 };
+// Standard-Position der Seiten (Index = PageId): Solar 1, Space Wx 2, Greyline 3, Bands 4, Mode 5, Bandplan 6, WSPR 7, Info 8, About 9
+static const int PAGE_ORDER_DEF[CFG_PAGES] = { 1, 4, 5, 7, 2, 3, 8, 9, 6 };
 
 #ifndef TZ_DEFAULT
 #define TZ_DEFAULT "CET-1CEST,M3.5.0,M10.5.0/3"   // Zuerich: MEZ/MESZ mit Sommerzeit

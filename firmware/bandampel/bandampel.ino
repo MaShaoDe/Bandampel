@@ -81,7 +81,7 @@ static const int LDR_PIN  = 34;
 #ifndef LIVE_MINUTES
 #define LIVE_MINUTES 30           // Zeitfenster der Live-Aktivitaet
 #endif
-#define FW_VERSION "1.23.1"         // Firmware-Version (fest im Code)
+#define FW_VERSION "1.24.0"         // Firmware-Version (fest im Code)
 #define FW_URL "https://github.com/MaShaoDe/Bandampel"
 #ifndef PAGE_ABOUT
 #define PAGE_ABOUT 1              // Ueber (Urheber, Lizenz, Kontakt, QR-Code)
@@ -468,6 +468,22 @@ static void drawIcon(int type, int cx, int cy, uint16_t col) {
   } else if (type == 5) {
     tft.fillCircle(cx, cy, 7, col);
     tft.fillCircle(cx + 4, cy - 3, 6, COL_BG);
+  } else if (type == 6) {            // Blitz (X-Ray, Flares)
+    tft.fillTriangle(cx + 3, cy - 11, cx - 6, cy + 1, cx + 1, cy + 1, col);
+    tft.fillTriangle(cx - 3, cy + 11, cx + 6, cy - 1, cx - 1, cy - 1, col);
+  } else if (type == 7) {            // 3 Pfeile nach rechts (Sonnenwind)
+    for (int k = -7; k <= 7; k += 7) {
+      tft.drawLine(cx - 11, cy + k, cx + 7, cy + k, col);
+      tft.fillTriangle(cx + 11, cy + k, cx + 6, cy + k - 3, cx + 6, cy + k + 3, col);
+    }
+  } else if (type == 8) {            // Feldlinien (Magnetfeld Bz)
+    tft.drawEllipse(cx - 6, cy, 6, 10, col);
+    tft.drawEllipse(cx + 6, cy, 6, 10, col);
+    tft.fillCircle(cx, cy, 2, col);
+  } else if (type == 9) {            // Zickzack (Rauschen)
+    static const int8_t zx[8] = { -11, -8, -5, -2, 1, 4, 7, 11 };
+    static const int8_t zy[8] = {   0, -6,  5, -9, 8, -4, 6,  0 };
+    for (int k = 0; k < 7; k++) tft.drawLine(cx + zx[k], cy + zy[k], cx + zx[k + 1], cy + zy[k + 1], col);
   }
 }
 
@@ -939,10 +955,10 @@ static void drawPageDetails() {
   wDrawPageDetails(); return;
 #endif
   bool d = haveData;
-  drawDetailCard(4,   30,  "X-Ray (Flares)", solar.xray,  "",     d ? levelXray(solar.xray)   : C_UNK, 1, "ruhig", "leicht erhoeht", "Funkstoerung");
-  drawDetailCard(160, 30,  "Sonnenwind",     solar.wind,  "km/s", d ? levelWind(solar.wind)   : C_UNK, 4, "ruhig", "erhoeht", "schnell");
-  drawDetailCard(4,   124, "Magnetfeld Bz",  solar.bz,    "nT",   d ? levelBz(solar.bz)       : C_UNK, 2, "ruhig", "unruhig", "gestoert");
-  drawDetailCard(160, 124, "Rauschen",       solar.noise, "",     d ? levelNoise(solar.noise) : C_UNK, 3, "leise", "mittel", "laut");
+  drawDetailCard(4,   30,  "X-Ray (Flares)", solar.xray,  "",     d ? levelXray(solar.xray)   : C_UNK, 6, "ruhig", "leicht erhoeht", "Funkstoerung");
+  drawDetailCard(160, 30,  "Sonnenwind",     solar.wind,  "km/s", d ? levelWind(solar.wind)   : C_UNK, 7, "ruhig", "erhoeht", "schnell");
+  drawDetailCard(4,   124, "Magnetfeld Bz",  solar.bz,    "nT",   d ? levelBz(solar.bz)       : C_UNK, 8, "ruhig", "unruhig", "gestoert");
+  drawDetailCard(160, 124, "Rauschen",       solar.noise, "",     d ? levelNoise(solar.noise) : C_UNK, 9, "leise", "mittel", "laut");
 }
 
 // Seite Info: WLAN, IP, Signal, Name im Netz, Alter der Daten, Laufzeit
