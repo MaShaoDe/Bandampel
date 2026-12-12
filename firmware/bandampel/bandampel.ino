@@ -81,7 +81,7 @@ static const int LDR_PIN  = 34;
 #ifndef LIVE_MINUTES
 #define LIVE_MINUTES 30           // Zeitfenster der Live-Aktivitaet
 #endif
-#define FW_VERSION "1.21.0"         // Firmware-Version (fest im Code)
+#define FW_VERSION "1.22.0"         // Firmware-Version (fest im Code)
 #define FW_URL "https://github.com/MaShaoDe/Bandampel"
 #ifndef PAGE_ABOUT
 #define PAGE_ABOUT 1              // Ueber (Urheber, Lizenz, Kontakt, QR-Code)
@@ -91,6 +91,9 @@ static const int LDR_PIN  = 34;
 #endif
 #ifndef PAGE_SUN
 #define PAGE_SUN 1                // Sonne (Aufgang, Untergang, Grayline)
+#endif
+#ifndef PAGE_PLAN
+#define PAGE_PLAN 0               // Bandplan (SSB Bereiche je Band), standardmaessig aus
 #endif
 #ifndef SUN_LAT
 #define SUN_LAT 47.556            // Standort fuer Sonnenzeiten (Voreinstellung Frauenfeld, Locator JN47)
@@ -132,22 +135,19 @@ static uint32_t nextFetch   = 0;
 static bool     fetchedOnce = false;
 static bool     apActive    = false;   // Notfall-WLAN Bandampel-Setup aktiv (siehe webcfg.h)
 
-enum PageId { PG_OVERVIEW, PG_FORECAST, PG_MODES, PG_LIVE, PG_DETAILS, PG_SUN, PG_INFO, PG_ABOUT };
-static int pageIds[8];
+enum PageId { PG_OVERVIEW, PG_FORECAST, PG_MODES, PG_LIVE, PG_DETAILS, PG_SUN, PG_INFO, PG_ABOUT, PG_PLAN };
+static int pageIds[CFG_PAGES];
 // Seitennamen in der Kopfzeile (ASCII, gleiche Reihenfolge wie PageId)
-static const char* const PAGE_NAMES[8] = { "Solar", "Bands", "Mode", "WSPR", "Space Wx", "Greyline", "Info", "About" };
+static const char* const PAGE_NAMES[CFG_PAGES] = { "Solar", "Bands", "Mode", "WSPR", "Space Wx", "Greyline", "Info", "About", "Bandplan" };
 static int pageCount = 0;
 
+// Reihenfolge nach cfg.pageOrder (im Web-Menue einstellbar). Gleiche Position: Reihenfolge der PageId.
 static void buildPages() {
+  const bool on[CFG_PAGES] = { cfg.pOverview, cfg.pForecast, cfg.pModes, cfg.pLive, cfg.pDetails, cfg.pSun, cfg.pInfo, cfg.pAbout, cfg.pPlan };
   pageCount = 0;
-  if (cfg.pOverview) pageIds[pageCount++] = PG_OVERVIEW;
-  if (cfg.pSun)      pageIds[pageCount++] = PG_SUN;
-  if (cfg.pForecast) pageIds[pageCount++] = PG_FORECAST;
-  if (cfg.pModes)    pageIds[pageCount++] = PG_MODES;
-  if (cfg.pLive)     pageIds[pageCount++] = PG_LIVE;
-  if (cfg.pDetails)  pageIds[pageCount++] = PG_DETAILS;
-  if (cfg.pInfo)     pageIds[pageCount++] = PG_INFO;
-  if (cfg.pAbout)    pageIds[pageCount++] = PG_ABOUT;
+  for (int pos = 1; pos <= CFG_PAGES; pos++)
+    for (int id = 0; id < CFG_PAGES; id++)
+      if (on[id] && cfg.pageOrder[id] == pos) pageIds[pageCount++] = id;
   if (pageCount == 0) pageIds[pageCount++] = PG_OVERVIEW;   // mindestens eine Seite
 }
 
@@ -504,6 +504,27 @@ static void drawPageOverview() {
 static const char* FC_LABELS[8] = { "80", "40", "30", "20", "17", "15", "12", "10" };
 static const int   FC_GROUP[8]  = { 0, 0, 1, 1, 2, 2, 3, 3 };   // Index in bandDay/bandNight
 
+// Bandauswahl (Web-Menue): sichtbare Spalten einer Seite. Mindestens eine Spalte, sonst alle.
+static int visibleCols(const char* const* labels, int n, int* idx) {
+  int c = 0;
+  for (int i = 0; i < n; i++) if (cfgBandOn(cfgBandIndex(labels[i]))) idx[c++] = i;
+  if (c == 0) for (int i = 0; i < n; i++) idx[c++] = i;
+  return c;
+}
+// Spaltenraster fuer c sichtbare von nAll Spalten: gleiche Gesamtbreite, Spalten bis doppelt so breit, mittig.
+// Bei c == nAll bleiben Raster und Breite wie vorher.
+struct ColGeo { int x0, cw, bw; };
+static ColGeo colGeo(int c, int nAll, int X0, int CW, int BW) {
+  int total = nAll * CW;
+  int cw = total / c;
+  if (cw > 2 * CW) cw = 2 * CW;
+  ColGeo g;
+  g.cw = cw;
+  g.bw = BW * cw / CW;
+  g.x0 = X0 + (total - c * cw) / 2;
+  return g;
+}
+
 static Cond stepDown(Cond c) { return c == C_GOOD ? C_FAIR : (c == C_FAIR ? C_POOR : c); }
 static Cond stepUp(Cond c)   { return c == C_POOR ? C_FAIR : (c == C_FAIR ? C_GOOD : c); }
 
@@ -560,13 +581,17 @@ static void drawPageBands() {
   const int YD = 52, YN = 106, BH = 46;
   tft.setFont(&lgfx::fonts::Font2);
   tft.setTextColor(COL_DIM, COL_BG);
-  for (int i = 0; i < 8; i++) {
-    int cx = X0 + i * CW + CW / 2;
+  int vi[8];
+  int nv = visibleCols(FC_LABELS, 8, vi);
+  ColGeo cg = colGeo(nv, 8, X0, CW, BW);
+  for (int k = 0; k < nv; k++) {
+    int i = vi[k];
+    int cx = cg.x0 + k * cg.cw + cg.cw / 2;
     int tw = tft.textWidth(FC_LABELS[i]);
     tft.drawString(FC_LABELS[i], cx - tw / 2, 30);
     int g = FC_GROUP[i];
-    drawBand(cx - BW / 2, YD, BW, BH, haveData ? bandDay[g]   : C_UNK);
-    drawBand(cx - BW / 2, YN, BW, BH, haveData ? bandNight[g] : C_UNK);
+    drawBand(cx - cg.bw / 2, YD, cg.bw, BH, haveData ? bandDay[g]   : C_UNK);
+    drawBand(cx - cg.bw / 2, YN, cg.bw, BH, haveData ? bandNight[g] : C_UNK);
   }
   // Aktuelle Zeile (Tag oder Nacht) hell, die andere gedaempft
   time_t sr = 0, ss = 0, tnow = time(nullptr);
@@ -715,14 +740,17 @@ static Cond disturbed(Cond c) { return (c != C_UNK && solar.k.toInt() >= 5) ? st
 
 static void drawModeBlock(const char* name, bool cw, int y, int bh) {
   const int X0 = 56, CWID = 31, BW = 25;
-  for (int i = 0; i < 8; i++) {
-    int cx = X0 + i * CWID + CWID / 2;
-    int g = FC_GROUP[i];
+  int vi[8];
+  int nv = visibleCols(FC_LABELS, 8, vi);
+  ColGeo cg = colGeo(nv, 8, X0, CWID, BW);
+  for (int k = 0; k < nv; k++) {
+    int cx = cg.x0 + k * cg.cw + cg.cw / 2;
+    int g = FC_GROUP[vi[k]];
     Cond d = haveData ? disturbed(bandDay[g])   : C_UNK;
     Cond n = haveData ? disturbed(bandNight[g]) : C_UNK;
     if (cw) { d = modeCw(d); n = modeCw(n); }
-    drawBand(cx - BW / 2, y,          BW, bh, d);
-    drawBand(cx - BW / 2, y + bh + 4, BW, bh, n);
+    drawBand(cx - cg.bw / 2, y,          cg.bw, bh, d);
+    drawBand(cx - cg.bw / 2, y + bh + 4, cg.bw, bh, n);
   }
   tft.setFont(&lgfx::fonts::Font2);
   tft.setTextColor(COL_TEXT, COL_BG);
@@ -738,8 +766,12 @@ static void drawPageModes() {
   const int X0 = 56, CWID = 31;
   tft.setFont(&lgfx::fonts::Font2);
   tft.setTextColor(COL_DIM, COL_BG);
-  for (int i = 0; i < 8; i++) {
-    int cx = X0 + i * CWID + CWID / 2;
+  int vi[8];
+  int nv = visibleCols(FC_LABELS, 8, vi);
+  ColGeo cg = colGeo(nv, 8, X0, CWID, 25);
+  for (int k = 0; k < nv; k++) {
+    int i = vi[k];
+    int cx = cg.x0 + k * cg.cw + cg.cw / 2;
     int tw = tft.textWidth(FC_LABELS[i]);
     tft.drawString(FC_LABELS[i], cx - tw / 2, 28);
   }
@@ -782,8 +814,12 @@ static void drawPageLive() {
   wDrawPageLive(); return;
 #endif
   const int X0 = 8, CW = 34, BW = 26, BASE = 150, HMAX = 100;
-  for (int i = 0; i < 9; i++) {
-    int cx = X0 + i * CW + CW / 2;
+  int vi[9];
+  int nv = visibleCols(LIVE_LABELS, 9, vi);
+  ColGeo cg = colGeo(nv, 9, X0, CW, BW);
+  for (int k = 0; k < nv; k++) {
+    int i = vi[k];
+    int cx = cg.x0 + k * cg.cw + cg.cw / 2;
     tft.setFont(&lgfx::fonts::Font2);
     tft.setTextColor(COL_DIM, COL_BG);
     int tw = tft.textWidth(LIVE_LABELS[i]);
@@ -794,8 +830,8 @@ static void drawPageLive() {
       h = (c >= cfg.liveGood[i]) ? HMAX : (int)((long)c * HMAX / cfg.liveGood[i]);
       if (c > 0 && h < 4) h = 4;
     }
-    tft.drawRoundRect(cx - BW / 2, BASE - HMAX, BW, HMAX, 3, COL_GREY);
-    if (h > 0) tft.fillRoundRect(cx - BW / 2, BASE - h, BW, h, 2, colFor(liveCond(i)));
+    tft.drawRoundRect(cx - cg.bw / 2, BASE - HMAX, cg.bw, HMAX, 3, COL_GREY);
+    if (h > 0) tft.fillRoundRect(cx - cg.bw / 2, BASE - h, cg.bw, h, 2, colFor(liveCond(i)));
     String sc = haveLive ? shortCount(c) : String("--");
     int sw = tft.textWidth(sc);
     tft.setTextColor(COL_TEXT, COL_BG);
@@ -805,6 +841,50 @@ static void drawPageLive() {
   tft.setTextColor(COL_DIM, COL_BG);
   tft.drawString(String("LIVE: WSPR-Spots der letzten ") + cfg.liveMinutes + " min", 8, 184);
   tft.drawString(String("Sender oder Empfaenger in ") + cfg.liveFields, 8, 200);
+}
+
+// Seite Bandplan: SSB Bereiche je Band nach IARU Region 1 Bandplan (gueltig ab 16.10.2020), Vorschlag.
+// Modus nach Empfehlung des Bandplans: unter 10 MHz LSB, darueber USB. Ohne Plan Zeile (range nullptr): 30 m, kein SSB in Region 1.
+// 11 m CB: Werte laut Marcel (USKA/BAKOM), ungeprueft.
+struct PlanRow { const char* label; const char* range; const char* mode; };
+static const PlanRow PLAN_ROWS[CFG_BANDS] = {      // Reihenfolge wie BAND_LABELS
+  { "160 m",    "1.843 bis 2.000",   "LSB"  },
+  { "80 m",     "3.600 bis 3.800",   "LSB"  },
+  { "40 m",     "7.060 bis 7.200",   "LSB"  },
+  { "30 m",     nullptr,             nullptr },
+  { "20 m",     "14.125 bis 14.350", "USB"  },
+  { "17 m",     "18.120 bis 18.168", "USB"  },
+  { "15 m",     "21.151 bis 21.450", "USB"  },
+  { "12 m",     "24.940 bis 24.990", "USB"  },
+  { "10 m",     "28.320 bis 29.000", "USB"  },
+  { "CB 11 m",  "26.965 bis 27.405", "CEPT" },
+};
+
+static void drawPagePlan() {
+  int idx[CFG_BANDS];
+  int n = 0;
+  for (int i = 0; i < CFG_BANDS; i++) if (PLAN_ROWS[i].range && cfgBandOn(i)) idx[n++] = i;
+  if (n == 0) for (int i = 0; i < CFG_BANDS - 1; i++) if (PLAN_ROWS[i].range) idx[n++] = i;   // Auswahl leer: alle Amateurbaender
+#if UI_WIDE
+  const int W = 480, TOP = 34, BOT = 292, XR = 120, MAXROW = 32;
+  tft.setFont(&lgfx::fonts::Font4);
+#else
+  const int W = 320, TOP = 30, BOT = 210, XR = 70, MAXROW = 22;
+  tft.setFont(&lgfx::fonts::Font2);
+#endif
+  int rowH = (BOT - TOP) / n;
+  if (rowH > MAXROW) rowH = MAXROW;
+  int fh = tft.fontHeight();
+  for (int k = 0; k < n; k++) {
+    const PlanRow& r = PLAN_ROWS[idx[k]];
+    int y = TOP + k * rowH + (rowH - fh) / 2;
+    tft.setTextColor(COL_YELLOW, COL_BG);
+    tft.drawString(r.label, 8, y);
+    tft.setTextColor(COL_TEXT, COL_BG);
+    tft.drawString(r.range, XR, y);
+    tft.setTextColor(COL_DIM, COL_BG);
+    tft.drawString(r.mode, W - 8 - tft.textWidth(r.mode), y);
+  }
 }
 
 // Details-Seite: 4 Karten mit farbigem Rahmen. Einstufung ist eine Faustregel (Vorschlag), keine Prognose.
@@ -950,6 +1030,7 @@ static void drawAll() {
     case PG_SUN:      drawPageSun();      break;
     case PG_INFO:     drawPageInfo();     break;
     case PG_ABOUT:    drawPageAbout();    break;
+    case PG_PLAN:     drawPagePlan();     break;
     default:          drawPageDetails();  break;
   }
   drawFooter();

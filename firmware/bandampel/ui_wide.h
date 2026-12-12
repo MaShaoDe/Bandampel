@@ -102,12 +102,16 @@ static void wDrawPageBands() {
   const int YD = 64, YN = 132, BH = 62;
   tft.setFont(&lgfx::fonts::Font4);
   tft.setTextColor(COL_DIM, COL_BG);
-  for (int i = 0; i < 8; i++) {
-    int cx = X0 + i * CW + CW / 2;
+  int vi[8];
+  int nv = visibleCols(FC_LABELS, 8, vi);
+  ColGeo cg = colGeo(nv, 8, X0, CW, BW);
+  for (int k = 0; k < nv; k++) {
+    int i = vi[k];
+    int cx = cg.x0 + k * cg.cw + cg.cw / 2;
     tft.drawString(FC_LABELS[i], cx - tft.textWidth(FC_LABELS[i]) / 2, 34);
     int g = FC_GROUP[i];
-    drawBand(cx - BW / 2, YD, BW, BH, haveData ? bandDay[g]   : C_UNK);
-    drawBand(cx - BW / 2, YN, BW, BH, haveData ? bandNight[g] : C_UNK);
+    drawBand(cx - cg.bw / 2, YD, cg.bw, BH, haveData ? bandDay[g]   : C_UNK);
+    drawBand(cx - cg.bw / 2, YN, cg.bw, BH, haveData ? bandNight[g] : C_UNK);
   }
   time_t sr = 0, ss = 0, tnow = time(nullptr);
   bool haveSun = sunToday(sr, ss);
@@ -230,14 +234,17 @@ static void wDrawPageSun() {
 // ---------------- Seite Mode ----------------
 static void wDrawModeBlock(const char* name, bool cw, int y, int bh) {
   const int X0 = 64, CWID = 50, BW = 42;
-  for (int i = 0; i < 8; i++) {
-    int cx = X0 + i * CWID + CWID / 2;
-    int g = FC_GROUP[i];
+  int vi[8];
+  int nv = visibleCols(FC_LABELS, 8, vi);
+  ColGeo cg = colGeo(nv, 8, X0, CWID, BW);
+  for (int k = 0; k < nv; k++) {
+    int cx = cg.x0 + k * cg.cw + cg.cw / 2;
+    int g = FC_GROUP[vi[k]];
     Cond d = haveData ? disturbed(bandDay[g])   : C_UNK;
     Cond n = haveData ? disturbed(bandNight[g]) : C_UNK;
     if (cw) { d = modeCw(d); n = modeCw(n); }
-    drawBand(cx - BW / 2, y,          BW, bh, d);
-    drawBand(cx - BW / 2, y + bh + 4, BW, bh, n);
+    drawBand(cx - cg.bw / 2, y,          cg.bw, bh, d);
+    drawBand(cx - cg.bw / 2, y + bh + 4, cg.bw, bh, n);
   }
   tft.setFont(&lgfx::fonts::Font2);
   tft.setTextColor(COL_TEXT, COL_BG);
@@ -250,8 +257,12 @@ static void wDrawPageModes() {
   const int X0 = 64, CWID = 50;
   tft.setFont(&lgfx::fonts::Font4);
   tft.setTextColor(COL_DIM, COL_BG);
-  for (int i = 0; i < 8; i++) {
-    int cx = X0 + i * CWID + CWID / 2;
+  int vi[8];
+  int nv = visibleCols(FC_LABELS, 8, vi);
+  ColGeo cg = colGeo(nv, 8, X0, CWID, 42);
+  for (int k = 0; k < nv; k++) {
+    int i = vi[k];
+    int cx = cg.x0 + k * cg.cw + cg.cw / 2;
     tft.drawString(FC_LABELS[i], cx - tft.textWidth(FC_LABELS[i]) / 2, 32);
   }
   bool showSsb = cfg.showSsb, showCw = cfg.showCw;
@@ -277,8 +288,12 @@ static void wDrawPageModes() {
 // ---------------- Seite Live ----------------
 static void wDrawPageLive() {
   const int X0 = 15, CW = 50, BW = 38, BASE = 210, HMAX = 140;
-  for (int i = 0; i < 9; i++) {
-    int cx = X0 + i * CW + CW / 2;
+  int vi[9];
+  int nv = visibleCols(LIVE_LABELS, 9, vi);
+  ColGeo cg = colGeo(nv, 9, X0, CW, BW);
+  for (int k = 0; k < nv; k++) {
+    int i = vi[k];
+    int cx = cg.x0 + k * cg.cw + cg.cw / 2;
     tft.setFont(&lgfx::fonts::Font4);
     tft.setTextColor(COL_DIM, COL_BG);
     tft.drawString(LIVE_LABELS[i], cx - tft.textWidth(LIVE_LABELS[i]) / 2, 34);
@@ -288,8 +303,8 @@ static void wDrawPageLive() {
       h = (c >= cfg.liveGood[i]) ? HMAX : (int)((long)c * HMAX / cfg.liveGood[i]);
       if (c > 0 && h < 4) h = 4;
     }
-    tft.drawRoundRect(cx - BW / 2, BASE - HMAX, BW, HMAX, 4, COL_GREY);
-    if (h > 0) tft.fillRoundRect(cx - BW / 2, BASE - h, BW, h, 3, colFor(liveCond(i)));
+    tft.drawRoundRect(cx - cg.bw / 2, BASE - HMAX, cg.bw, HMAX, 4, COL_GREY);
+    if (h > 0) tft.fillRoundRect(cx - cg.bw / 2, BASE - h, cg.bw, h, 3, colFor(liveCond(i)));
     String sc = haveLive ? shortCount(c) : String("--");
     tft.setFont(&lgfx::fonts::Font2);
     tft.setTextColor(COL_TEXT, COL_BG);
