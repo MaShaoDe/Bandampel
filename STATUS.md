@@ -3,10 +3,10 @@
 Höchstens 30 Zeilen. Immer überschreiben, nicht anhängen. Erledigtes streichen.
 
 ## Stand
-- Bandampel Firmware 1.22.3 im Repo. Auf dem CYD (ESP32-2432S028, ILI9341, arduino-cli, FQBN in `sketch.yaml`) zuletzt bestätigt: 1.18.5. Der Port wechselt beim Umstecken (zuletzt `/dev/cu.wchusbserial210`). Stand 12.12.2026.
+- Bandampel Firmware 1.23.0 im Repo. Auf dem CYD (ESP32-2432S028, ILI9341, arduino-cli, FQBN in `sketch.yaml`) zuletzt bestätigt: 1.18.5. Der Port wechselt beim Umstecken (zuletzt `/dev/cu.wchusbserial210`). Stand 12.12.2026.
 - Freeze für den CYD aufgehoben (Marcel Sauder, 12.12.2026). CYD und 4 Zoll bekommen dieselben Funktionen, nur die Technik unterscheidet sich. ILI9341 bleibt der Standard.
 - Variante DevKit (ESP32 DevKit auf Breadboard, 4 Zoll ST7796 480x320) ist seit 1.21.0 im Repo mit `UI_WIDE 1` (alle Seiten 480x320, Marcel 09.12.2026 bestätigt, läuft ohne Fehler). Ungetestet: ILI9488, 2,8 Zoll am DevKit, Touch.
-- 1.22.0 (PR #63) und 1.22.2 (PR #65, Fix Build-Fehler): Seite Bandplan (SSB-Bereiche nach IARU Region 1, standardmässig aus), im Web-Menü Reiter Anzeige Bandauswahl (160 m bis 10 m, 11 m CB) und Seitenreihenfolge. Am CYD gebaut und getestet (Marcel, 12.12.2026), 4 Zoll ungetestet.
+- 1.22.0 (PR #63) und 1.22.2 (PR #65, Fix Build-Fehler): Seite Bandplan (SSB-Bereiche nach IARU Region 1, standardmässig aus), im Web-Menü Reiter Anzeige Bandauswahl (160 m bis 10 m, 11 m CB) und Seitenreihenfolge. Am CYD gebaut und getestet (Marcel, 12.12.2026), 4 Zoll ungetestet. 1.23.0 (PR #66): Reiter «Station und Daten» (vorher «Funk») und Schalter «Bild um 180° drehen», nicht kompiliert und nicht am Gerät getestet.
 - Offen zum Bandplan: CB-Werte (26.965 bis 27.405 MHz, 40 Kanäle) laut Marcel von USKA/BAKOM, ungeprüft. BAKOM-Vorgaben fürs Senden separat prüfen. Grafik des IARU-PDF nicht angesehen.
 - Ungetestet: fertige .bin im Release (Nachbauen.md 4c, Firmware_V1.md), voller Reset mit BOOT-Taste 10 s, Bestätigung der Werkseinstellung im Menü, Pause zwischen WLAN-Versuchen. Offen: Das Menü wird nur zwischen Datenabrufen bedient (bis 20 s). Einstufungen sind Faustregeln (Vorschlag), keine Prognose.
 - Bilder: 8 Display-Seiten und 7 Web-Reiter (8 Bilder, Funk hat 2) liegen in docs/bilder/ (Display 1.18.9, Web 1.18.2). Es fehlen 00_gesamt, 01_kopf_fuss und 17_boot_countdown (Marcel macht sie).

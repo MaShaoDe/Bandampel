@@ -20,7 +20,7 @@
 #endif
 
 // ---------------- Einstellungen ----------------
-static const int      ROTATION       = 1;          // 1 oder 3 (180 Grad gedreht)
+static const int      ROTATION       = 1;          // Vorgabe: 1 oder 3 (180 Grad gedreht), im Web-Menue einstellbar
 static const uint32_t FETCH_OK_MS    = 30UL * 60UL * 1000UL;
 static const uint32_t FETCH_RETRY_MS = 2UL * 60UL * 1000UL;
 static const char*    FEED_URL       = "https://www.hamqsl.com/solarxml.php";
@@ -81,7 +81,7 @@ static const int LDR_PIN  = 34;
 #ifndef LIVE_MINUTES
 #define LIVE_MINUTES 30           // Zeitfenster der Live-Aktivitaet
 #endif
-#define FW_VERSION "1.22.3"         // Firmware-Version (fest im Code)
+#define FW_VERSION "1.23.0"         // Firmware-Version (fest im Code)
 #define FW_URL "https://github.com/MaShaoDe/Bandampel"
 #ifndef PAGE_ABOUT
 #define PAGE_ABOUT 1              // Ueber (Urheber, Lizenz, Kontakt, QR-Code)
@@ -1181,7 +1181,7 @@ void setup() {
 #if PANEL_CENTER
   tft.centerClear();   // ganzer Schirm schwarz, danach nur das Fenster 320x240 in der Mitte
 #endif
-  tft.setRotation(ROTATION);
+  tft.setRotation(cfg.flip ? 3 : 1);
   curBrightness = pctToRaw(cfg.brightPct);
   tft.setBrightness(curBrightness);
   initColors();
