@@ -8,6 +8,7 @@ Zählung: Eine neue Funktion erhöht die mittlere Zahl (1.5.0 zu 1.6.0). Eine Fe
 
 | Version | Gemergt | PR | Inhalt |
 |---|---|---|---|
+| 1.26.2 | 2026-12-12 | folgt | STATUS: 1.26.1 am CYD und am 4 Zoll getestet, offene Punkte nachgeführt |
 | 1.26.1 | 2026-12-12 | #71 | About-Seite ohne gelbes Rufzeichen, nur «Marcel Sauder aka FerienBSD». Nicht kompiliert und nicht am Gerät getestet |
 | 1.26.0 | 2026-12-12 | #70 | Kopf- und Fusszeile: Seitenname gross links in der Kopfzeile, Rufzeichen klein in der Fusszeile. Nicht kompiliert und nicht am Gerät getestet |
 | 1.25.0 | 2026-12-12 | #69 | Neue optionale Seite Baken (NCDXF, aus UTC berechnet, standardmässig aus), Positionen 1 bis 10. Nicht kompiliert und nicht am Gerät getestet |
