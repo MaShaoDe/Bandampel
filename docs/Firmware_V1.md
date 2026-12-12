@@ -54,7 +54,7 @@ HamQSL liefert keine Prognose pro Betriebsart. Die Seite ist eine Faustregel (Vo
 
 ## Rufzeichen
 
-In `secrets.h`: `#define CALLSIGN "HE9QCU"`. Es steht dann in der Kopfzeile aller Seiten. Die Datei bleibt privat.
+In `secrets.h`: `#define CALLSIGN "HE9QCU"`. Es steht dann klein in der Fusszeile aller Seiten. Die Datei bleibt privat.
 
 ## Seitenwechsel: Auto oder Halten
 

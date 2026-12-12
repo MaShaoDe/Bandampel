@@ -360,13 +360,7 @@ static void drawHeader() {
   tft.fillRect(0, 0, 320, 26, COL_HDR);
   tft.setFont(&lgfx::fonts::Font4);
   tft.setTextColor(COL_TEXT, COL_HDR);
-  const char* cs = cfg.callsign.length() ? cfg.callsign.c_str() : "BANDAMPEL";
-  tft.drawString(cs, 6, 3);
-  int x = 6 + tft.textWidth(cs) + 10;                 // Seitenname hinter dem Rufzeichen, nur wenn er vor die Uhr passt
-  tft.setFont(&lgfx::fonts::Font2);
-  tft.setTextColor(COL_YELLOW, COL_HDR);
-  const char* nm = PAGE_NAMES[pageIds[page]];
-  if (x + tft.textWidth(nm) <= 194) tft.drawString(nm, x, 7);
+  tft.drawString(PAGE_NAMES[pageIds[page]], 6, 3);    // Seitenname gross, links. Das Rufzeichen steht in der Fusszeile
   drawClock();
 }
 
@@ -432,6 +426,14 @@ static void drawFooter() {
   if (haveData) { String a = dataAgeText(); left = a.length() ? String("Daten vor ") + a : String("Daten OK"); }
   if (left.length() > 20) left = left.substring(0, 20);
   tft.drawString(left, 6, 222);
+  if (cfg.callsign.length()) {                        // Rufzeichen klein, mittig zwischen Datenalter und AUTO/HALT, nur wenn es passt
+    int cwid = tft.textWidth(cfg.callsign.c_str());
+    int gx0 = 6 + tft.textWidth(left.c_str()) + 8, gx1 = 206 - 8;
+    if (gx1 - gx0 >= cwid) {
+      tft.setTextColor(COL_YELLOW, COL_BG);
+      tft.drawString(cfg.callsign.c_str(), gx0 + (gx1 - gx0 - cwid) / 2, 222);
+    }
+  }
   tft.setTextColor(autoMode ? COL_DIM : COL_YELLOW, COL_BG);
   tft.drawString(autoMode ? "AUTO" : "HALT", 206, 222);
   tft.setTextColor(COL_DIM, COL_BG);
