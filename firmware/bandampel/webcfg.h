@@ -100,7 +100,7 @@ static void webRoot() {
      + fCheck("Mode (SSB, CW)", "pMo", cfg.pModes) + fCheck("WSPR (Aktivität)", "pLi", cfg.pLive) + fCheck("Space Wx (Details)", "pDe", cfg.pDetails)
      + fCheck("Info (WLAN, IP)", "pIn", cfg.pInfo) + fCheck("About (Lizenz, QR-Code)", "pAb", cfg.pAbout)
      + fCheck("Bandplan (SSB-Bereiche)", "pPl", cfg.pPlan);
-  h += "</div><small>Der Name steht auf dem Display in der Kopfzeile neben dem Rufzeichen.</small></div>";
+  h += "</div><small>Der Name steht auf dem Display gross in der Kopfzeile, das Rufzeichen klein in der Fusszeile.</small></div>";
   h += "<div class=card><h2>Reihenfolge</h2><div class=g>";
   for (int i = 0; i < CFG_PAGES; i++)
     h += fInput(String(PAGE_NAMES[i]) + " (Position)", "o" + String(i), String(cfg.pageOrder[i]), "number", "min=1 max=9");
@@ -146,7 +146,7 @@ static void webRoot() {
   h += "<div class=card><h2>Wiederverbindung</h2>" + fInput("Pause zwischen Versuchen (Sekunden, 5 bis 600)", "wretry", String(cfg.wifiRetryS), "number", "min=5 max=600") + "</div></section>";
 
   // 5 Station und Daten
-  h += "<section class=tab><div class=card><h2>Station</h2><div class=g>" + fInput("Rufzeichen (Kopfzeile)", "call", cfg.callsign)
+  h += "<section class=tab><div class=card><h2>Station</h2><div class=g>" + fInput("Rufzeichen (Fusszeile)", "call", cfg.callsign)
      + fInput("Zeitzone (POSIX)", "tz", cfg.tz) + "</div></div>";
   h += "<div class=card><h2>Standort für die Sonnenzeiten</h2><div class=g>" + fInput("Breitengrad", "lat", String(cfg.sunLat, 3)) + fInput("Längengrad", "lon", String(cfg.sunLon, 3)) + "</div></div>";
   h += "<div class=card><h2>Live-Seite (WSPR)</h2><div class=g>" + fInput("Locator-Felder der Region", "lf", cfg.liveFields)

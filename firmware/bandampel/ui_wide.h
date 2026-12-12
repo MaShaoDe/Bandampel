@@ -38,13 +38,7 @@ static void wDrawHeader() {
   tft.fillRect(0, 0, WW, W_HDR, COL_HDR);
   tft.setFont(&lgfx::fonts::Font4);
   tft.setTextColor(COL_TEXT, COL_HDR);
-  const char* cs = cfg.callsign.length() ? cfg.callsign.c_str() : "BANDAMPEL";
-  tft.drawString(cs, 8, 1);
-  int x = 8 + tft.textWidth(cs) + 12;
-  tft.setFont(&lgfx::fonts::Font2);
-  tft.setTextColor(COL_YELLOW, COL_HDR);
-  const char* nm = PAGE_NAMES[pageIds[page]];
-  if (x + tft.textWidth(nm) <= 296) tft.drawString(nm, x, 7);
+  tft.drawString(PAGE_NAMES[pageIds[page]], 8, 1);    // Seitenname gross, links. Das Rufzeichen steht in der Fusszeile
   wDrawClock();
 }
 
@@ -57,6 +51,14 @@ static void wDrawFooter() {
   if (haveData) { String a = dataAgeText(); left = a.length() ? String("Daten vor ") + a : String("Daten OK"); }
   if (left.length() > 30) left = left.substring(0, 30);
   tft.drawString(left, 8, fy + 5);
+  if (cfg.callsign.length()) {                        // Rufzeichen klein, mittig zwischen Datenalter und AUTO/HALT, nur wenn es passt
+    int cwid = tft.textWidth(cfg.callsign.c_str());
+    int gx0 = 8 + tft.textWidth(left.c_str()) + 12, gx1 = 320 - 12;
+    if (gx1 - gx0 >= cwid) {
+      tft.setTextColor(COL_YELLOW, COL_BG);
+      tft.drawString(cfg.callsign.c_str(), gx0 + (gx1 - gx0 - cwid) / 2, fy + 5);
+    }
+  }
   tft.setTextColor(autoMode ? COL_DIM : COL_YELLOW, COL_BG);
   tft.drawString(autoMode ? "AUTO" : "HALT", 320, fy + 5);
   bool ok = (WiFi.status() == WL_CONNECTED);

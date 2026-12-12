@@ -31,7 +31,7 @@ Das Gerät holt sich die Daten selbst aus dem Internet (über dein WLAN oder den
 - **WSPR-Seite (Live-Aktivität)**: Was gerade wirklich auf den Bändern los ist, gemessen aus WSPR-Meldungen, auch für 160 m.
 - **Greyline-Seite (Sonne)**: Sonnenaufgang, Sonnenuntergang, Tageslänge und ein Hinweis auf die **Grayline**.
 - **Space Wx (Weltraumwetter)**: Flares, Sonnenwind, Magnetfeld, Rauschen.
-- **Uhr** mit Ortszeit und UTC, dein **Rufzeichen** in der Kopfzeile.
+- **Uhr** mit Ortszeit und UTC, dein **Rufzeichen** in der Fusszeile.
 - **Automatische Helligkeit** nach Umgebungslicht, damit es nachts nicht blendet und kaum Strom braucht.
 - **Web-Menü** im Browser: alles einstellen, ohne Kabel und ohne Programmieren.
 - **Notfall-WLAN**, falls das Gerät sein Netz verliert und du es neu einrichten musst.
@@ -63,11 +63,12 @@ Jede Seite hat oben eine **Kopfzeile** und unten eine **Fusszeile**. Dazwischen 
 
 ### Kopfzeile
 
-Links dein Rufzeichen (oder «BANDAMPEL», wenn du keins eingetragen hast), dahinter in Gelb der Name der Seite: Solar, Bands, Mode, WSPR, Space Wx, Greyline, Info oder About. Im Web-Menü heissen die Haken genauso. Rechts die Uhrzeit: gross die Ortszeit, klein dahinter die UTC-Zeit mit einem «Z» (Funker sprechen von «Zulu»).
+Links gross der Name der Seite: Solar, Bands, Mode, WSPR, Space Wx, Greyline, Info oder About. Im Web-Menü heissen die Haken genauso. Rechts die Uhrzeit: gross die Ortszeit, klein dahinter die UTC-Zeit mit einem «Z» (Funker sprechen von «Zulu»).
 
 ### Fusszeile
 
 - **Links:** Wie alt die Daten sind, zum Beispiel «Daten vor 2 h 5 min». Das ist kein Fehler: Die Quelle aktualisiert sich nur alle paar Stunden.
+- **Mitte:** Dein Rufzeichen, klein in Gelb. Es erscheint nur, wenn eins eingetragen ist und der Platz neben dem Datenalter reicht.
 - **AUTO oder HALT:** AUTO heisst, die Seiten wechseln von selbst. HALT heisst, die Bandampel bleibt auf der gewählten Seite stehen.
 - **WLAN-Symbol:** 3 Bögen. Grün heisst verbunden, die Zahl der leuchtenden Bögen zeigt die Stärke. Rot heisst: keine Verbindung.
 - **Rechts:** Seitenzahl, zum Beispiel «3/8».
@@ -267,7 +268,7 @@ Nur zum Anschauen: WLAN, IP, Signal, Version, Name im Netz, Alter der Daten, Lau
 
 ### Reiter «Station und Daten»
 
-- **Rufzeichen:** Erscheint in der Kopfzeile.
+- **Rufzeichen:** Erscheint klein in der Fusszeile (nur, wenn eins eingetragen ist und der Platz reicht).
 - **Zeitzone:** Standard ist Zürich mit automatischer Sommerzeit.
 - **Standort:** Breite und Länge für die Sonnenzeiten.
 - **WSPR-Seite:** Region (Locator-Felder), Zeitfenster und die Farbschwellen für jedes Band. Daneben steht die aktuelle Zahl, damit du die Schwellen nach Gefühl einstellen kannst.
