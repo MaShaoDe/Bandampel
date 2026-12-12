@@ -109,4 +109,4 @@ Bei älteren esptool-Versionen (4.x) heisst der Befehl `esptool.py` und `write_f
 
 ## 7. Weiter
 
-Bedienung, Seiten und Einstellungen: [Benutzerhandbuch](Benutzerhandbuch.md). Technik: [Firmware_V1.md](Firmware_V1.md).
+Bedienung, Seiten und Einstellungen: [Benutzerhandbuch](Benutzerhandbuch.md). Technik: [Entwickler](Entwickler.md).
