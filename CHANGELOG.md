@@ -8,7 +8,7 @@ Zählung: Eine neue Funktion erhöht die mittlere Zahl (1.5.0 zu 1.6.0). Eine Fe
 
 | Version | Gemergt | PR | Inhalt |
 |---|---|---|---|
-| 1.26.6 | 2026-12-12 | folgt | Neu: docs/Einrichten.md (erster Start, Web-Menü, Helligkeit, Notausgang aus dem Handbuch). Handbuch gekürzt (8 statt 12 Kapitel, ohne Selbstbau) und auf Firmware 1.26 gesetzt. Nur Doku |
+| 1.26.6 | 2026-12-12 | #76 | Neu: docs/Einrichten.md (erster Start, Web-Menü, Helligkeit, Notausgang aus dem Handbuch). Handbuch gekürzt (8 statt 12 Kapitel, ohne Selbstbau) und auf Firmware 1.26 gesetzt. Nur Doku |
 | 1.26.5 | 2026-12-12 | #75 | Neu: docs/Flashen.md für CYD und 4 Zoll mit Fehlertabelle, docs/Nachbauen.md verweist nur noch auf Stückliste, Aufbau und Flashen. Nur Doku, nicht am Gerät nachvollzogen |
 | 1.26.4 | 2026-12-12 | #74 | Neu: docs/Stueckliste.md (CYD und 4 Zoll, nur Suchbegriffe) und docs/Aufbau.md (Verkabelung 4 Zoll). Nur Doku, Teile und Suchbegriffe nicht geprüft |
 | 1.26.3 | 2026-12-12 | #73 | Aufräumen: STATUS.md und releases_anlegen.sh liegen jetzt in docs/projekt/. Nur Doku, nicht kompiliert und nicht am Gerät getestet |
