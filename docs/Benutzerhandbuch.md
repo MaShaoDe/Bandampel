@@ -3,7 +3,7 @@
 
 # Bandampel: Das Benutzerhandbuch
 
-*Gilt für die Firmware 1.19. Die Ampel für den Äther: Was läuft gerade auf Kurzwelle, und wofür?*
+*Gilt für die Firmware 1.26. Die Ampel für den Äther: Was läuft gerade auf Kurzwelle, und wofür?*
 
 Dieses Handbuch ist für alle gedacht: für Funkamateure mit 40 Jahren Erfahrung genauso wie für angehende Funkamateure (zum Beispiel in der Prüfungsvorbereitung) und für die Person, die sich fragt, warum sich ihre Familie dauernd über «S-Meter» und «K-Index» unterhält. Die Seiten heissen auf dem Gerät mit den üblichen englischen Funkerbegriffen (Solar, Bands, Mode ...). Was sie bedeuten, steht bei jeder Seite und im Glossar am Ende. Es ist nach dem Prinzip gebaut: erst was die Bandampel kann, dann wie man sie bedient, dann wie man sie einstellt. Bei Problemen hilft das Kapitel «Wenn etwas klemmt» weiter hinten.
 
@@ -20,6 +20,8 @@ Das Gerät holt sich die Daten selbst aus dem Internet (über dein WLAN oder den
 **Warum Sonnenwerte?** Kurzwellensignale (HF, etwa 3 bis 30 MHz) werden von der Ionosphäre zur Erde zurückgeworfen, einer Schicht in grosser Höhe. Die Sonne bestimmt, wie stark diese Schicht ionisiert ist. Viel Sonnenaktivität (hoher SFI, viele Sunspots) öffnet tagsüber die oberen Bänder (15, 12, 10 m). Nachts sind die tiefen Bänder (80 m, 160 m) besser. Gestörte Tage (hoher K-Index, starke Flares) dämpfen die Ausbreitung. Fachwort dafür: **Propagation**. Genau diese Werte zeigt die Bandampel als Farben.
 
 ![Die Bandampel auf dem Tisch](bilder/00_gesamt.jpg)
+
+**Selbst bauen?** [Stückliste](Stueckliste.md), [Aufbau](Aufbau.md) und [Flashen](Flashen.md). **Gerät läuft schon?** [Einrichten](Einrichten.md).
 
 ---
 
@@ -208,7 +210,7 @@ Die Bandampel hat 2 Wege der Bedienung: das Display und die Tasten.
 | Display kurz antippen | Nächste Seite |
 | BOOT-Taste kurz drücken | Nächste Seite |
 | Display oder BOOT-Taste ca. 1 Sekunde halten | Zwischen AUTO und HALT umschalten |
-| BOOT-Taste 10 Sekunden halten | Werkseinstellung (siehe Kapitel 8) |
+| BOOT-Taste 10 Sekunden halten | Werkseinstellung (siehe [Einrichten](Einrichten.md), Notausgang) |
 | RESET-Taste (EN) drücken | Das Gerät startet neu, sonst nichts |
 
 AUTO ist der Normalzustand: Die Seiten wechseln alle 10 Sekunden (einstellbar). Willst du in Ruhe eine Seite studieren, halte den Finger kurz länger auf das Display, und es steht «HALT» unten. Noch einmal lang halten, und es läuft wieder.
@@ -217,131 +219,17 @@ AUTO ist der Normalzustand: Die Seiten wechseln alle 10 Sekunden (einstellbar). 
 
 ---
 
-## 5. Die erste Inbetriebnahme
+## 5. Einrichten
 
-1. **Strom anschliessen:** USB-C oder Micro-USB, ein normales Handy-Netzteil genügt.
-2. **WLAN:** Hat dir jemand das Gerät fertig eingerichtet, verbindet es sich selbst. Das WLAN-Symbol in der Fusszeile wird grün.
-3. **Noch kein WLAN eingetragen?** Dann öffnet das Gerät nach etwa 60 Sekunden ein eigenes WLAN namens **«Bandampel-Setup»**. Verbinde dein Handy damit, öffne im Browser `http://192.168.4.1` und trage im Reiter «WLAN» dein Netz ein (Kapitel 6).
-4. **Rufzeichen eintragen:** Reiter «Station und Daten». Fertig.
+WLAN, Rufzeichen, Seiten, Helligkeit und der Notausgang (BOOT-Taste 10 Sekunden) stehen in [Einrichten](Einrichten.md). Das Wichtigste in Kürze:
 
-Die Bandampel unterstützt nur **2,4 GHz**. Dein Router kann beides, aber das Gerät sieht nur 2,4 GHz. Beim iPhone-Hotspot musst du «Kompatibilität maximieren» einschalten, sonst sendet der Hotspot auf 5 GHz und die Bandampel findet ihn nicht.
-
----
-
-## 6. Das Web-Menü
-
-Alle Einstellungen laufen über den Browser, am Handy, Tablet oder Computer. Dein Gerät muss im selben WLAN sein.
-
-**Aufrufen:** Im Browser `http://bandampel-001.local` eingeben (die Nummer ist die Gerätenummer). Geht das bei dir nicht, nimm die IP-Adresse von der Seite «Info» auf dem Display, zum Beispiel `http://192.168.1.50`.
-
-**Speichern:** Unten klebt immer der gelbe Knopf **«Speichern und neu starten»**. Er speichert alle Reiter auf einmal. Danach startet das Gerät neu, das dauert etwa 10 Sekunden. Das Menü funktioniert im Hoch- und Querformat.
-
-![Web-Menü auf dem Handy](bilder/10_web_handy.jpg)
-
-Das Menü hat 7 Reiter, die wichtigsten zuerst.
-
-### Reiter «Status»
-
-Nur zum Anschauen: WLAN, IP, Signal, Version, Name im Netz, Alter der Daten, Laufzeit, aktuelle Seite.
-
-![Reiter Status](bilder/11_web_status.png)
-
-### Reiter «Anzeige»
-
-- **Seiten:** Jede Seite lässt sich einzeln ausschalten. Wer Space Wx nicht braucht, schaltet die Seite ab. Die Seite Bandplan ist standardmässig aus.
-- **Reihenfolge:** Pro Seite eine Position von 1 bis 10. Nur eingeschaltete Seiten erscheinen. Bei gleicher Zahl gilt die bisherige Reihenfolge.
-- **Bänder anzeigen:** Pro Band ein Häkchen (160 m bis 10 m, dazu 11 m CB nur für die Seite Bandplan). Wer nur 40 m und 20 m sehen will, schaltet die anderen ab. Gilt für die Seiten Bands, Mode, WSPR und Bandplan. Ist kein Band gewählt, werden alle gezeigt.
-- **Seitenwechsel:** Wie viele Sekunden jede Seite im AUTO-Modus steht.
-- **SSB, CW:** Zeigen oder verstecken, und welche Betriebsart oben steht.
-- **Ausrichtung:** «Bild um 180° drehen», wenn das Gerät auf dem Kopf steht. Gilt nach dem Speichern und Neustart. Hochformat gibt es nicht.
-
-![Reiter Anzeige](bilder/12_web_anzeige.png)
-
-### Reiter «Helligkeit»
-
-- **Modus:** «Fest» (immer gleich hell), «Tag oder Nacht mit Schwelle» oder «Stufenlos nach Lichtsensor» (empfohlen).
-- **Tag und Nacht in Prozent:** Weniger Helligkeit spart Strom und Wärme.
-- **Kalibrierung:** Raum hell machen, «Aktuell als hell» drücken. Dann den Sensor (kleiner Punkt neben dem Display) abdecken, «Aktuell als dunkel» drücken. Speichern, fertig.
-
-![Reiter Helligkeit](bilder/13_web_helligkeit.png)
-
-### Reiter «WLAN»
-
-- **Bis zu 5 Netze**, das Gerät probiert sie der Reihe nach durch.
-- **Netze suchen:** Zeigt, welche WLANs gerade in der Nähe sind. Tippe ins Namensfeld und wähle eins aus. So gibt es keine Tippfehler mehr.
-- **Passwort:** Wird nie angezeigt. Leer lassen heisst: bleibt unverändert. Änderst du den Namen eines Netzes, gib das Passwort neu ein.
-- **Pause zwischen Versuchen:** Wenn das Netz weg ist, versucht das Gerät es in diesem Abstand wieder.
-
-![Reiter WLAN](bilder/14_web_wlan.png)
-
-### Reiter «Station und Daten»
-
-- **Rufzeichen:** Erscheint klein in der Fusszeile (nur, wenn eins eingetragen ist und der Platz reicht).
-- **Zeitzone:** Standard ist Zürich mit automatischer Sommerzeit.
-- **Standort:** Breite und Länge für die Sonnenzeiten.
-- **WSPR-Seite:** Region (Locator-Felder), Zeitfenster und die Farbschwellen für jedes Band. Daneben steht die aktuelle Zahl, damit du die Schwellen nach Gefühl einstellen kannst.
-
-![Reiter Station und Daten](bilder/15_web_funk.png)
-![Reiter Station und Daten, unterer Teil](bilder/15_web_funk_2.png)
-
-### Reiter «System»
-
-- **Gerätenummer:** 1 bis 999. Der Name im Netz heisst dann `bandampel-001.local`, `bandampel-002.local` und so weiter. So laufen mehrere Geräte nebeneinander.
-- **Menü-Passwort:** Leer heisst: kein Passwort. Mit Passwort fragt der Browser beim Öffnen nach (Benutzername: `admin`).
-- **Werkseinstellung:** Löscht alle gespeicherten Einstellungen. Zur Sicherheit musst du das Menü-Passwort eingeben (oder `000000`, wenn keins gesetzt ist).
-
-![Reiter System](bilder/16_web_system.png)
-
-### Reiter «Über»
-
-Version, Urheber, Lizenzen, Datenquellen und der Link zum Projekt auf GitHub. Hier lässt sich nichts ändern.
-
-![Reiter Über](bilder/18_web_ueber.png)
+- Das Gerät verbindet sich mit deinem 2,4-GHz-WLAN. Ohne bekanntes Netz öffnet es nach 60 Sekunden das WLAN «Bandampel-Setup» (`http://192.168.4.1`).
+- Alles Weitere stellst du im Web-Menü ein: `http://bandampel-001.local` oder die IP-Adresse von der Seite «Info».
+- Hilft nichts mehr: BOOT-Taste 10 Sekunden halten, dann gilt die Werkseinstellung.
 
 ---
 
-## 7. Helligkeit und Nachtmodus
-
-Die Bandampel hat einen kleinen Lichtsensor. Im Modus «Stufenlos» passt sie die Helligkeit gleitend an: Bei Tageslicht leuchtet sie mit dem Tageswert (Standard 60 Prozent), im dunklen Zimmer mit dem Nachtwert (Standard 10 Prozent). Die Übergänge sind sanft, sie springt also nicht, wenn jemand am Sensor vorbeigeht.
-
-Wenn die Helligkeit nicht passt:
-- Zu hell nachts: Nachtwert im Menü senken.
-- Zu dunkel am Tag: Tageswert erhöhen.
-- Reagiert zu früh oder zu spät: Kalibrierung neu machen (Reiter «Helligkeit»).
-
----
-
-## 8. Notausgang: BOOT-Taste
-
-Wenn das Web-Menü nicht mehr erreichbar ist (zum Beispiel wegen eines Tippfehlers im WLAN-Namen) oder du alles zurücksetzen willst:
-
-1. Im normalen Betrieb die **BOOT-Taste halten**.
-2. Nach 5 Sekunden erscheint ein roter Countdown.
-3. **Loslassen bricht ab**, es passiert nichts.
-4. Bei 0 löscht das Gerät alle gespeicherten Einstellungen und startet neu.
-
-Danach gelten wieder die Vorgaben, die in der Firmware stehen (Datei `secrets.h` beim Selbstbau). Findet das Gerät kein bekanntes WLAN, öffnet es nach 60 Sekunden das Notfall-WLAN «Bandampel-Setup».
-
-Die Taste darf beim **Einschalten nicht gedrückt** sein. Sonst startet der ESP32 in den Programmiermodus. Das ist harmlos, ein kurzer Druck auf RESET behebt es.
-
-![Countdown der BOOT-Taste](bilder/17_boot_countdown.jpg)
-
----
-
-## 9. Selbstbau und Firmware
-
-Wer das Gerät selbst bauen will: Du brauchst ein fertiges Board vom Typ **ESP32-2432S028** (das «Cheap Yellow Display», CYD, auch als Board mit 2 USB-Anschlüssen), ein USB-Kabel mit Datenleitungen und einen Computer (Windows oder macOS). Löten ist nicht nötig. Die ganze Anleitung steht in [Nachbauen.md](Nachbauen.md). Es gibt 2 Wege, nimm einen von beiden:
-
-- **Arduino IDE** (mit Maus, empfohlen für den Einstieg): Programm installieren, Board und Bibliothek LovyanGFX über die Menüs holen, `bandampel.ino` öffnen, bei «Werkzeuge» das Board «ESP32 Dev Module» und die Flash-Aufteilung «Huge APP (3MB No OTA/1MB SPIFFS)» wählen, Anschluss auswählen und «Hochladen» drücken.
-- **arduino-cli** (Terminal): `arduino-cli compile firmware/bandampel && arduino-cli upload -p <Port> firmware/bandampel`. Die Datei `sketch.yaml` im Sketch-Ordner stellt Board und Speicheraufteilung automatisch richtig ein.
-
-Bei beiden Wegen gilt vorher: `secrets.h.example` zu `secrets.h` kopieren und das WLAN eintragen (ohne diese Datei lässt sich das Programm nicht kompilieren). Wichtig bei der Arduino IDE: Die Flash-Aufteilung «Huge APP» muss von Hand gewählt werden, sonst ist das Programm zu gross und das Kompilieren bricht ab.
-
-Technik zum Programm (Kompilieren, Seriell Monitor, Anpassen): [Firmware_V1.md](Firmware_V1.md).
-
----
-
-## 10. Wenn etwas klemmt
+## 6. Wenn etwas klemmt
 
 **Das WLAN-Symbol ist rot.**
 Das Gerät findet dein Netz nicht. Prüfe: Ist es ein 2,4-GHz-Netz? Stimmt der Name, auch Gross und Kleinschreibung? Beim iPhone-Hotspot «Kompatibilität maximieren» einschalten. Das Gerät versucht es automatisch immer wieder. Nach 60 Sekunden öffnet es «Bandampel-Setup» zur Korrektur.
@@ -359,20 +247,20 @@ Sie holt sich ihre Daten alle 15 Minuten, nach dem Start dauert es etwas. Ist di
 Die Zeit kommt aus dem Internet und braucht WLAN. Zeitzone im Reiter «Station und Daten» prüfen.
 
 **Ich komme nicht ins Menü.**
-Läuft das Gerät im gleichen WLAN? Die IP von der Seite «Info» probieren. Das Handy darf nicht im Mobilfunk-Modus sein. Als Letztes: BOOT-Taste 10 Sekunden halten (Kapitel 8).
+Läuft das Gerät im gleichen WLAN? Die IP von der Seite «Info» probieren. Das Handy darf nicht im Mobilfunk-Modus sein. Als Letztes: BOOT-Taste 10 Sekunden halten ([Einrichten](Einrichten.md), Notausgang).
 
 **Die Farben sehen etwas komisch aus.**
 Beim Board mit 2 USB-Anschlüssen wirkt das Display etwas bläulich. Wir haben mehrere Einstellungen getestet, keine hat den Stich behoben. Die Bandampel funktioniert trotzdem.
 
 **Das Display ist nachts zu hell oder zu dunkel.**
-Siehe Kapitel 7.
+Siehe [Einrichten](Einrichten.md), Helligkeit und Nachtmodus.
 
-**Der Sketch ist zu gross (nur Selbstbau).**
-Stelle in `sketch.yaml` die Flash-Aufteilung «Huge APP» ein, das ist im Repository schon so eingestellt.
+**Beim Selbstbau klemmt etwas (Port, Kompilieren, Display).**
+Siehe die Fehlertabelle in [Flashen](Flashen.md).
 
 ---
 
-## 11. Kleines Glossar
+## 7. Kleines Glossar
 
 | Begriff | Bedeutung |
 |---|---|
@@ -398,11 +286,11 @@ Stelle in `sketch.yaml` die Flash-Aufteilung «Huge APP» ein, das ist im Reposi
 | **S-Stufen** | Skala für die Signalstärke (S-Meter). Hier für das Grundrauschen genutzt |
 | **UTC / Zulu** | Weltzeit, unabhängig von Zeitzone und Sommerzeit |
 | **ESP32** | Der kleine Computer im Gerät |
-| **CYD** | «Cheap Yellow Display», das fertige Board, auf dem die Bandampel läuft |
+| **CYD** | «Cheap Yellow Display», das fertige Board mit 2,8-Zoll-Display, auf dem die Bandampel läuft. Daneben gibt es die Variante mit 4-Zoll-Display an einem ESP32 DevKit |
 
 ---
 
-## 12. Lizenz, Quellen, Kontakt
+## 8. Lizenz, Quellen, Kontakt
 
 - **Urheber:** Marcel Sauder aka FerienBSD, Rufzeichen HE9QCU.
 - **Lizenzen:** Firmware GPL-3.0-only, Hardware CERN-OHL-P-2.0, Dokumentation CC-BY-4.0. Das heisst: Du darfst alles benutzen, verändern und weitergeben, solange der Urhebervermerk bleibt und der Quelltext offen bleibt. Es gibt keine Gewährleistung.
