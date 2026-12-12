@@ -8,6 +8,7 @@ Zählung: Eine neue Funktion erhöht die mittlere Zahl (1.5.0 zu 1.6.0). Eine Fe
 
 | Version | Gemergt | PR | Inhalt |
 |---|---|---|---|
+| 1.26.1 | 2026-12-12 | folgt | About-Seite ohne gelbes Rufzeichen, nur «Marcel Sauder aka FerienBSD». Nicht kompiliert und nicht am Gerät getestet |
 | 1.25.0 | 2026-12-12 | #69 | Neue optionale Seite Baken (NCDXF, aus UTC berechnet, standardmässig aus), Positionen 1 bis 10. Nicht kompiliert und nicht am Gerät getestet |
 | 1.24.0 | 2026-12-12 | #68 | Space Wx mit eigenen Symbolen (Blitz, Pfeile, Feldlinien, Zickzack), neue Standardreihenfolge: Space Wx direkt nach Solar. Gespeicherte Reihenfolge bleibt. Nicht kompiliert und nicht am Gerät getestet |
 | 1.23.1 | 2026-12-12 | #67 | STATUS: 1.23.0 am CYD und am 4 Zoll getestet, offene Punkte und Vorschläge nachgeführt |
