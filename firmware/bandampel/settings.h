@@ -7,15 +7,15 @@
 #include <Preferences.h>
 
 #define CFG_MAX_WIFI 5
-#define CFG_PAGES 9          // Anzahl Seiten (PageId in bandampel.ino)
+#define CFG_PAGES 10          // Anzahl Seiten (PageId in bandampel.ino)
 #define CFG_BANDS 10         // Anzahl Baender in BAND_LABELS
 
 // Baender fuer die Bandauswahl im Web-Menue. "CB" = 11 m Band (CB-Funk), nur auf der Seite Bandplan.
 static const char* const BAND_LABELS[CFG_BANDS] = { "160", "80", "40", "30", "20", "17", "15", "12", "10", "CB" };
 #define BAND_MASK_DEFAULT 0x1FF   // 160 bis 10 m an, CB aus
 
-// Standard-Position der Seiten (Index = PageId): Solar 1, Space Wx 2, Greyline 3, Bands 4, Mode 5, Bandplan 6, WSPR 7, Info 8, About 9
-static const int PAGE_ORDER_DEF[CFG_PAGES] = { 1, 4, 5, 7, 2, 3, 8, 9, 6 };
+// Standard-Position der Seiten (Index = PageId): Solar 1, Space Wx 2, Greyline 3, Bands 4, Mode 5, Bandplan 6, Baken 7, WSPR 8, Info 9, About 10
+static const int PAGE_ORDER_DEF[CFG_PAGES] = { 1, 4, 5, 8, 2, 3, 9, 10, 6, 7 };
 
 #ifndef TZ_DEFAULT
 #define TZ_DEFAULT "CET-1CEST,M3.5.0,M10.5.0/3"   // Zuerich: MEZ/MESZ mit Sommerzeit
@@ -41,7 +41,7 @@ struct Cfg {
   int     wifiCount;
   int     wifiRetryS;              // Pause zwischen WLAN-Versuchen (Sekunden)
   // Seiten
-  bool    pOverview, pForecast, pModes, pLive, pDetails, pSun, pInfo, pAbout, pPlan;
+  bool    pOverview, pForecast, pModes, pLive, pDetails, pSun, pInfo, pAbout, pPlan, pBeacon;
   int     pageOrder[CFG_PAGES];    // Position je Seite (1 bis CFG_PAGES), Index = PageId
   int     bandMask;                // Bit je Band, Reihenfolge wie BAND_LABELS (Bit 9 = 11 m CB, nur Seite Bandplan)
   bool    showSsb, showCw, ssbFirst;
@@ -80,7 +80,7 @@ static void cfgDefaults() {
   }
   cfg.pOverview = PAGE_OVERVIEW; cfg.pForecast = PAGE_FORECAST; cfg.pModes = PAGE_MODES;
   cfg.pLive = PAGE_LIVE;         cfg.pDetails = PAGE_DETAILS;   cfg.pSun = PAGE_SUN; cfg.pInfo = PAGE_INFO; cfg.pAbout = PAGE_ABOUT;
-  cfg.pPlan = PAGE_PLAN;
+  cfg.pPlan = PAGE_PLAN; cfg.pBeacon = PAGE_BEACON;
   for (int i = 0; i < CFG_PAGES; i++) cfg.pageOrder[i] = PAGE_ORDER_DEF[i];
   cfg.bandMask = BAND_MASK_DEFAULT;
   cfg.showSsb = SHOW_SSB; cfg.showCw = SHOW_CW; cfg.ssbFirst = SSB_FIRST; 
@@ -160,6 +160,7 @@ static void cfgLoad() {
   cfg.showSsb = p.getBool("ssb", cfg.showSsb);       cfg.showCw = p.getBool("cw", cfg.showCw);
   cfg.ssbFirst = p.getBool("ssbf", cfg.ssbFirst);    cfg.pSun = p.getBool("pSu", cfg.pSun); cfg.pInfo = p.getBool("pIn", cfg.pInfo); cfg.pAbout = p.getBool("pAb", cfg.pAbout);
   cfg.pPlan = p.getBool("pPl", cfg.pPlan);
+  cfg.pBeacon = p.getBool("pBe", cfg.pBeacon);
   cfg.flip = p.getBool("flip", cfg.flip);
   cfg.bandMask = p.getInt("bmask", cfg.bandMask);
   for (int i = 0; i < CFG_PAGES; i++) cfg.pageOrder[i] = p.getInt((String("ord") + i).c_str(), cfg.pageOrder[i]);
@@ -196,6 +197,7 @@ static void cfgSave() {
   p.putBool("ssb", cfg.showSsb);   p.putBool("cw", cfg.showCw);
   p.putBool("ssbf", cfg.ssbFirst); p.putBool("pSu", cfg.pSun); p.putBool("pIn", cfg.pInfo); p.putBool("pAb", cfg.pAbout);
   p.putBool("pPl", cfg.pPlan);
+  p.putBool("pBe", cfg.pBeacon);
   p.putBool("flip", cfg.flip);
   p.putInt("bmask", cfg.bandMask);
   for (int i = 0; i < CFG_PAGES; i++) p.putInt((String("ord") + i).c_str(), cfg.pageOrder[i]);
