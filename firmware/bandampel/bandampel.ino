@@ -81,7 +81,7 @@ static const int LDR_PIN  = 34;
 #ifndef LIVE_MINUTES
 #define LIVE_MINUTES 30           // Zeitfenster der Live-Aktivitaet
 #endif
-#define FW_VERSION "1.22.0"         // Firmware-Version (fest im Code)
+#define FW_VERSION "1.22.2"         // Firmware-Version (fest im Code)
 #define FW_URL "https://github.com/MaShaoDe/Bandampel"
 #ifndef PAGE_ABOUT
 #define PAGE_ABOUT 1              // Ueber (Urheber, Lizenz, Kontakt, QR-Code)
@@ -513,7 +513,6 @@ static int visibleCols(const char* const* labels, int n, int* idx) {
 }
 // Spaltenraster fuer c sichtbare von nAll Spalten: gleiche Gesamtbreite, Spalten bis doppelt so breit, mittig.
 // Bei c == nAll bleiben Raster und Breite wie vorher.
-struct ColGeo { int x0, cw, bw; };
 static ColGeo colGeo(int c, int nAll, int X0, int CW, int BW) {
   int total = nAll * CW;
   int cw = total / c;

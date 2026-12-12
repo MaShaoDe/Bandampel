@@ -120,6 +120,9 @@ static void cfgSanitize() {
   cfg.liveFields = f.length() ? f : String(LIVE_FIELDS);
 }
 
+// Spaltenraster fuer die Bandauswahl (Typ steht hier, damit er vor den automatisch erzeugten Funktionsdeklarationen des Sketches liegt)
+struct ColGeo { int x0, cw, bw; };
+
 // Bandauswahl: Index des Bandes in BAND_LABELS, -1 wenn unbekannt
 static int cfgBandIndex(const char* label) {
   for (int i = 0; i < CFG_BANDS; i++) if (strcmp(BAND_LABELS[i], label) == 0) return i;
