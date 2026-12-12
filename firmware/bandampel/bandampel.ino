@@ -95,6 +95,9 @@ static const int LDR_PIN  = 34;
 #ifndef PAGE_PLAN
 #define PAGE_PLAN 0               // Bandplan (SSB Bereiche je Band), standardmaessig aus
 #endif
+#ifndef PAGE_BEACON
+#define PAGE_BEACON 0             // Baken (NCDXF), standardmaessig aus
+#endif
 #ifndef SUN_LAT
 #define SUN_LAT 47.556            // Standort fuer Sonnenzeiten (Voreinstellung Frauenfeld, Locator JN47)
 #endif
@@ -135,15 +138,15 @@ static uint32_t nextFetch   = 0;
 static bool     fetchedOnce = false;
 static bool     apActive    = false;   // Notfall-WLAN Bandampel-Setup aktiv (siehe webcfg.h)
 
-enum PageId { PG_OVERVIEW, PG_FORECAST, PG_MODES, PG_LIVE, PG_DETAILS, PG_SUN, PG_INFO, PG_ABOUT, PG_PLAN };
+enum PageId { PG_OVERVIEW, PG_FORECAST, PG_MODES, PG_LIVE, PG_DETAILS, PG_SUN, PG_INFO, PG_ABOUT, PG_PLAN, PG_BEACON };
 static int pageIds[CFG_PAGES];
 // Seitennamen in der Kopfzeile (ASCII, gleiche Reihenfolge wie PageId)
-static const char* const PAGE_NAMES[CFG_PAGES] = { "Solar", "Bands", "Mode", "WSPR", "Space Wx", "Greyline", "Info", "About", "Bandplan" };
+static const char* const PAGE_NAMES[CFG_PAGES] = { "Solar", "Bands", "Mode", "WSPR", "Space Wx", "Greyline", "Info", "About", "Bandplan", "Beacons" };
 static int pageCount = 0;
 
 // Reihenfolge nach cfg.pageOrder (im Web-Menue einstellbar). Gleiche Position: Reihenfolge der PageId.
 static void buildPages() {
-  const bool on[CFG_PAGES] = { cfg.pOverview, cfg.pForecast, cfg.pModes, cfg.pLive, cfg.pDetails, cfg.pSun, cfg.pInfo, cfg.pAbout, cfg.pPlan };
+  const bool on[CFG_PAGES] = { cfg.pOverview, cfg.pForecast, cfg.pModes, cfg.pLive, cfg.pDetails, cfg.pSun, cfg.pInfo, cfg.pAbout, cfg.pPlan, cfg.pBeacon };
   pageCount = 0;
   for (int pos = 1; pos <= CFG_PAGES; pos++)
     for (int id = 0; id < CFG_PAGES; id++)
@@ -904,6 +907,60 @@ static void drawPagePlan() {
   }
 }
 
+// Seite Baken: NCDXF/IARU International Beacon Project. 18 Baken senden reihum, je 10 s, ein Durchlauf dauert 180 s.
+// Auf der Frequenz f (0 bis 4) sendet im Zeitschlitz k (0 bis 17, aus UTC) die Bake (k - f) mod 18. Plan nach ncdxf.org, Stand 11.12.2026.
+// aus = laut ncdxf.org ausser Betrieb (ungeprueft).
+struct BeaconStn { const char* call; const char* land; bool aus; };
+static const BeaconStn BEACONS[18] = {
+  { "4U1UN",  "UN New York", true  }, { "VE8AT",  "Kanada",      false }, { "W6WX",   "USA",         false },
+  { "KH6RS",  "Hawaii",      false }, { "ZL6B",   "Neuseeland",  false }, { "VK6RBP", "Australien",  false },
+  { "JA2IGY", "Japan",       false }, { "RR9O",   "Russland",    false }, { "VR2B",   "Hongkong",    true  },
+  { "4S7B",   "Sri Lanka",   false }, { "ZS6DN",  "Suedafrika",  false }, { "5Z4B",   "Kenia",       true  },
+  { "4X6TU",  "Israel",      false }, { "OH2B",   "Finnland",    false }, { "CS3B",   "Madeira",     false },
+  { "LU4AA",  "Argentinien", false }, { "OA4B",   "Peru",        false }, { "YV5B",   "Venezuela",   true  },
+};
+static const char* const BEACON_FREQ[5] = { "14.100", "18.110", "21.150", "24.930", "28.200" };
+
+static void drawPageBeacons() {
+  time_t now = time(nullptr);
+#if UI_WIDE
+  const int TOPY = 34, ROWH = 46, X_CALL = 112, X_LAND = 268, CX = 240, CY = 150;
+#else
+  const int TOPY = 30, ROWH = 32, X_CALL = 96, X_LAND = 200, CX = 160, CY = 110;
+#endif
+  if (now < 1700000000) {
+    tft.setFont(&lgfx::fonts::Font4);
+    tft.setTextColor(COL_DIM, COL_BG);
+    drawCentered("Warte auf Uhrzeit", CX, CY);
+    return;
+  }
+  int k = (int)((now % 180) / 10);
+  for (int f = 0; f < 5; f++) {
+    const BeaconStn& b = BEACONS[(k + 18 - f) % 18];
+    int y = TOPY + f * ROWH;
+    tft.setFont(&lgfx::fonts::Font4);
+    tft.setTextSize(1.0f);
+    tft.setTextColor(COL_TEXT, COL_BG);
+    tft.drawString(BEACON_FREQ[f], 8, y + (ROWH - tft.fontHeight()) / 2);
+#if UI_WIDE
+    tft.setTextSize(1.5f);
+#endif
+    tft.setTextColor(b.aus ? COL_DIM : COL_YELLOW, COL_BG);
+    tft.drawString(b.call, X_CALL, y + (ROWH - tft.fontHeight()) / 2);
+    tft.setTextSize(1.0f);
+#if UI_WIDE
+    tft.setFont(&lgfx::fonts::Font4);
+#else
+    tft.setFont(&lgfx::fonts::Font2);
+#endif
+    tft.setTextColor(COL_DIM, COL_BG);
+    tft.drawString(b.land, X_LAND, y + (ROWH - tft.fontHeight()) / 2);
+  }
+  tft.setFont(&lgfx::fonts::Font2);
+  tft.setTextColor(COL_DIM, COL_BG);
+  tft.drawString("Grau: laut ncdxf.org ausser Betrieb", 8, TOPY + 5 * ROWH + 4);
+}
+
 // Details-Seite: 4 Karten mit farbigem Rahmen. Einstufung ist eine Faustregel (Vorschlag), keine Prognose.
 static Cond levelXray(const String& x) {
   if (!x.length()) return C_UNK;
@@ -1048,6 +1105,7 @@ static void drawAll() {
     case PG_INFO:     drawPageInfo();     break;
     case PG_ABOUT:    drawPageAbout();    break;
     case PG_PLAN:     drawPagePlan();     break;
+    case PG_BEACON:   drawPageBeacons();  break;
     default:          drawPageDetails();  break;
   }
   drawFooter();
@@ -1277,6 +1335,13 @@ void loop() {
 
   handleInput();
   autoAdvance();
+
+  // Seite Baken: alle 10 Sekunden neu zeichnen (Wechsel des Zeitschlitzes)
+  static time_t lastSlot = 0;
+  if (pageIds[page] == PG_BEACON && time(nullptr) > 1700000000) {
+    time_t slot = time(nullptr) / 10;
+    if (slot != lastSlot) { lastSlot = slot; drawAll(); }
+  }
 
   struct tm t;
   if (getLocalTime(&t, 0) && t.tm_year > 120 && t.tm_min != lastMin) {
