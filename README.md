@@ -50,7 +50,7 @@ Farben: Grün gut, Gelb mittel, Rot schlecht, Grau keine Daten. Was die Werte be
 | [Flashen](docs/Flashen.md) | Firmware aufspielen, Fehlerhilfe |
 | [Einrichten](docs/Einrichten.md) | Erster Start, Web-Menü, Helligkeit |
 | [Benutzerhandbuch](docs/Benutzerhandbuch.md) | Bedienung und Seiten |
-| [Firmware_V1.md](docs/Firmware_V1.md) | Technik für Entwickler |
+| [Entwickler](docs/Entwickler.md) | Technik für Entwickler |
 | [CHANGELOG.md](CHANGELOG.md) | Alle Versionen |
 
 ## Datenquellen
