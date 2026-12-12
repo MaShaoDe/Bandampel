@@ -19,7 +19,7 @@ Die Suchbegriffe unten sind Vorschläge für AliExpress, eBay, Amazon und andere
 | Fertiges Board mit Display | `ESP32-2432S028R` oder `ESP32 CYD 2.8 inch` | 2,8 Zoll, 240 x 320, Touch, Lichtsensor, alles auf einer Platine. Der Name steht hinten auf der Platine. |
 | USB-Kabel | passend zum Anschluss am Board (Micro-USB oder USB-C) | Muss Daten übertragen, reine Ladekabel gehen nicht. |
 
-Es gibt Boards mit 1 oder 2 USB-Anschlüssen. Beim Board mit 2 Anschlüssen ist das Display oft ein ST7789 statt ILI9341 und braucht eine Einstellung (siehe [Nachbauen](Nachbauen.md)). Fertig, mehr braucht es nicht.
+Es gibt Boards mit 1 oder 2 USB-Anschlüssen. Beim Board mit 2 Anschlüssen ist das Display oft ein ST7789 statt ILI9341 und braucht eine Einstellung (siehe [Flashen](Flashen.md)). Fertig, mehr braucht es nicht.
 
 ## Variante B: 4 Zoll mit ESP32 DevKit
 
@@ -43,4 +43,4 @@ Einen Lichtsensor hat Variante B nicht. Die Helligkeit ist dann fest (`BRIGHT_MO
 
 ## Weiter
 
-[Aufbau](Aufbau.md), dann [Nachbauen](Nachbauen.md) (Firmware aufspielen).
+[Aufbau](Aufbau.md), dann [Flashen](Flashen.md) (Firmware aufspielen).

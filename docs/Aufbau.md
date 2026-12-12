@@ -6,7 +6,7 @@ Teile besorgt? Wenn nicht, zuerst die [Stückliste](Stueckliste.md).
 
 ## Variante A: CYD
 
-Es gibt nichts zusammenzubauen. USB-Kabel an das Board und an den Computer, weiter bei [Nachbauen](Nachbauen.md).
+Es gibt nichts zusammenzubauen. USB-Kabel an das Board und an den Computer, weiter bei [Flashen](Flashen.md).
 
 ## Variante B: 4 Zoll mit ESP32 DevKit
 
@@ -30,7 +30,7 @@ Das sind 10 Anschlüsse am DevKit, weil SDI und T_DIN sowie SCK und T_CLK je auf
 
 ### Einstellungen für Variante B
 
-Vor dem Aufspielen die Datei `secrets.h` anlegen (siehe [Nachbauen](Nachbauen.md), Kapitel 3) und dort diese Zeilen einschalten (ohne `//` am Anfang):
+Vor dem Aufspielen die Datei `secrets.h` anlegen (siehe [Flashen](Flashen.md), Kapitel 3) und dort diese Zeilen einschalten (ohne `//` am Anfang):
 
 ```
 #define BOARD_DEVKIT 1
@@ -49,4 +49,4 @@ Touch ist auf Variante B nicht getestet. Die Seiten wechseln von selbst (AUTO). 
 
 ## Weiter
 
-Firmware aufspielen: [Nachbauen](Nachbauen.md). Bedienung: [Benutzerhandbuch](Benutzerhandbuch.md).
+Firmware aufspielen: [Flashen](Flashen.md). Bedienung: [Benutzerhandbuch](Benutzerhandbuch.md).
