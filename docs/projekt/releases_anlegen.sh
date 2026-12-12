@@ -3,7 +3,7 @@
 # Copyright (c) 2026 Marcel Sauder aka FerienBSD
 # Legt die Tags und Releases v1.0.0 bis v1.18.6 rückwirkend an (je auf dem Merge-Commit des PR).
 # Voraussetzung: gh ist installiert und angemeldet (gh auth login). Einmal ausführen. Bereits vorhandene Tags melden einen Fehler und werden übersprungen.
-# Aufruf im Repository-Ordner: sh tools/releases_anlegen.sh
+# Aufruf im Repository-Ordner: sh docs/projekt/releases_anlegen.sh
 
 R=MaShaoDe/Bandampel
 
