@@ -45,11 +45,11 @@ Das sieht man auf den Seiten und was es bedeutet. Die Einzelheiten stehen im nä
 | Nr | Seite (Name in der Kopfzeile) | Was man sieht | Kurz erklärt |
 |---|---|---|---|
 | 1 | Solar | SFI, K-Index, A-Index und Sunspots als 4 Kacheln mit Farbrahmen | Die wichtigsten Sonnenwerte auf einen Blick. Hoher SFI und niedrige K und A sind gut. Der Rahmen zeigt die Bewertung. |
-| 2 | Greyline | Sonnenbogen mit Aufgang, Untergang, Tageslänge und Countdown | Zeigt, wo die Sonne steht (nachts der Mond). In der Grayline, der Dämmerungszone, laufen tiefe Bänder oft besonders gut. |
-| 3 | Bands | 8 Bänder von 80m bis 10m als Farbbalken für Tag und Nacht, dazu SFI, K und A | Prognose pro Band. Die Zeile, die gerade gilt (Tag oder Nacht), leuchtet. 160m fehlt, die Quelle kennt es nicht. |
-| 4 | Mode | Dieselben 8 Bänder, getrennt für SSB und CW (mit Digital wie FT8), je Tag und Nacht | CW und Digital kommen mit schwachen Signalen aus und werden eine Stufe besser bewertet. Faustregel, keine Prognose. |
-| 5 | WSPR | 9 Balken von 160m bis 10m mit der Zahl der WSPR-Meldungen der letzten 30 Minuten | Hier wird gemessen, nicht prognostiziert: Wie viel ist gerade wirklich auf dem Band los? Region standardmässig Mitteleuropa. |
-| 6 | Space Wx | 4 Karten: X-Ray (Flares), Sonnenwind, Magnetfeld Bz, Rauschen | Was sonst auf die Ausbreitung drückt, mit Wertung wie «ruhig» oder «erhöht» und Farbrahmen. |
+| 2 | Space Wx | 4 Karten: X-Ray (Flares), Sonnenwind, Magnetfeld Bz, Rauschen | Was sonst auf die Ausbreitung drückt, mit Wertung wie «ruhig» oder «erhöht» und Farbrahmen. |
+| 3 | Greyline | Sonnenbogen mit Aufgang, Untergang, Tageslänge und Countdown | Zeigt, wo die Sonne steht (nachts der Mond). In der Grayline, der Dämmerungszone, laufen tiefe Bänder oft besonders gut. |
+| 4 | Bands | 8 Bänder von 80m bis 10m als Farbbalken für Tag und Nacht, dazu SFI, K und A | Prognose pro Band. Die Zeile, die gerade gilt (Tag oder Nacht), leuchtet. 160m fehlt, die Quelle kennt es nicht. |
+| 5 | Mode | Dieselben 8 Bänder, getrennt für SSB und CW (mit Digital wie FT8), je Tag und Nacht | CW und Digital kommen mit schwachen Signalen aus und werden eine Stufe besser bewertet. Faustregel, keine Prognose. |
+| 6 | WSPR | 9 Balken von 160m bis 10m mit der Zahl der WSPR-Meldungen der letzten 30 Minuten | Hier wird gemessen, nicht prognostiziert: Wie viel ist gerade wirklich auf dem Band los? Region standardmässig Mitteleuropa. |
 | 7 | Info | Firmware-Version, WLAN-Name, IP-Adresse, Signalstärke, Gerätename, Alter der Daten, Laufzeit | Die technische Seite. Hier steht die Adresse für das Web-Menü. |
 | 8 | About | Version, Urheber, Lizenzen, Datenquellen und ein QR-Code | Mit dem Handy scannen führt zum Projekt auf GitHub. |
 
@@ -98,7 +98,20 @@ Der Rahmen jeder Kachel hat die Farbe der Bewertung. Die Grenzwerte sind Faustre
 
 ![Seite Solar](bilder/02_uebersicht.jpg)
 
-### Seite 2: Greyline (Sonne)
+### Seite 2: Space Wx (Weltraumwetter)
+
+4 Karten mit Farbrahmen für alles, was sonst noch auf die Ausbreitung drückt:
+
+- **X-Ray (Flares):** Sonneneruptionen. Klasse A oder B ist ruhig, C leicht erhöht, M oder X bedeutet Funkstörung auf der Tagseite.
+- **Sonnenwind:** Wie schnell die Teilchen der Sonne bei uns ankommen. Unter 400 km/s ruhig, unter 600 erhöht, darüber schnell.
+- **Magnetfeld Bz:** Zeigt es nach Süden (negativ), kann das Erdmagnetfeld ins Wanken kommen. Ab minus 3 nT unruhig, ab minus 8 gestört.
+- **Rauschen:** Wie laut das Grundrauschen auf den Bändern ist (S-Stufen). S0 bis S1 leise, S2 bis S3 mittel, ab S4 laut.
+
+**Was bringt es dir?** Du verstehst, warum ein Band trotz guter Prognose schweigt: Ein Flare oder ein Magnetsturm hat es gerade gestört. Dann sparst du dir die Fehlersuche an der Antenne und wartest ab.
+
+![Seite Space Wx](bilder/07_details.jpg)
+
+### Seite 3: Greyline (Sonne)
 
 Ein Bogen zeigt den Weg der Sonne: links Aufgang, rechts Untergang. Ein gelber Punkt zeigt, wo die Sonne gerade steht. Nachts wandert stattdessen der Mond unter dem Horizont. Darunter stehen die Zeiten und die Tageslänge, und ein Countdown sagt, wie lange es noch bis zum nächsten Aufgang oder Untergang dauert.
 
@@ -111,7 +124,7 @@ Ein Bogen zeigt den Weg der Sonne: links Aufgang, rechts Untergang. Ein gelber P
 
 Die Zeiten rechnet das Gerät selbst aus (Genauigkeit etwa 1 bis 2 Minuten). Als Standort gilt Frauenfeld, du kannst ihn im Menü ändern.
 
-### Seite 3: Bands (Bänder)
+### Seite 4: Bands (Bänder)
 
 8 Spalten für die Bänder 80, 40, 30, 20, 17, 15, 12 und 10 Meter. Oben die Tag-Balken (Sonne), unten die Nacht-Balken (Mond). Die Zeile, die gerade gilt, leuchtet hell, die andere ist gedämpft. Darunter stehen die Zahlen SFI, K und A.
 
@@ -121,7 +134,7 @@ Die Zeiten rechnet das Gerät selbst aus (Genauigkeit etwa 1 bis 2 Minuten). Als
 
 ![Seite Bands](bilder/04_baender.jpg)
 
-### Seite 4: Mode (Betriebsart)
+### Seite 5: Mode (Betriebsart)
 
 Dieselben 8 Bänder, aber getrennt nach **SSB** (Sprechfunk) und **CW** (Morsen, dazu Digitalmodi wie FT8). Standardmässig steht SSB oben, du kannst die Reihenfolge ändern.
 
@@ -131,7 +144,7 @@ Warum zwei Blöcke? Morsen und FT8 kommen mit viel schwächeren Signalen aus als
 
 ![Seite Mode](bilder/05_betriebsart.jpg)
 
-### Seite 5: WSPR (Live)
+### Seite 6: WSPR (Live)
 
 Hier wird nicht prognostiziert, sondern gemessen. Funkamateure auf der ganzen Welt melden mit WSPR (einem Spezialmodus für schwache Signale) jede gehörte Station. Die Bandampel zählt, wie viele Meldungen in den letzten 30 Minuten aus deiner Region kamen. Viele Meldungen heissen: Das Band lebt. Es gibt 9 Balken, 160 m inklusive.
 
@@ -142,19 +155,6 @@ Bei den Balken steht die Anzahl der Meldungen. Die Region ist standardmässig Mi
 ![Seite WSPR](bilder/06_live.jpg)
 
 **Wichtig:** Die WSPR-Seite braucht nach dem Einschalten ein paar Minuten, bis die erste Abfrage da ist. Danach aktualisiert sie sich alle 15 Minuten.
-
-### Seite 6: Space Wx (Weltraumwetter)
-
-4 Karten mit Farbrahmen für alles, was sonst noch auf die Ausbreitung drückt:
-
-- **X-Ray (Flares):** Sonneneruptionen. Klasse A oder B ist ruhig, C leicht erhöht, M oder X bedeutet Funkstörung auf der Tagseite.
-- **Sonnenwind:** Wie schnell die Teilchen der Sonne bei uns ankommen. Unter 400 km/s ruhig, unter 600 erhöht, darüber schnell.
-- **Magnetfeld Bz:** Zeigt es nach Süden (negativ), kann das Erdmagnetfeld ins Wanken kommen. Ab minus 3 nT unruhig, ab minus 8 gestört.
-- **Rauschen:** Wie laut das Grundrauschen auf den Bändern ist (S-Stufen). S0 bis S1 leise, S2 bis S3 mittel, ab S4 laut.
-
-**Was bringt es dir?** Du verstehst, warum ein Band trotz guter Prognose schweigt: Ein Flare oder ein Magnetsturm hat es gerade gestört. Dann sparst du dir die Fehlersuche an der Antenne und wartest ab.
-
-![Seite Space Wx](bilder/07_details.jpg)
 
 ### Seite 7: Info
 
@@ -170,9 +170,9 @@ Version, Urheber, Lizenzen, Datenquellen und ein **QR-Code**, der direkt zum Pro
 
 ![Seite About](bilder/09_ueber.jpg)
 
-### Seite 9: Bandplan (optional)
+### Zusatzseite: Bandplan (optional)
 
-Standardmässig aus. Im Web-Menü (Reiter «Anzeige») einschalten. Die Seite zeigt je Band den SSB-Bereich nach dem IARU Region 1 Bandplan (gültig ab 16.10.2020) und das übliche Seitenband (unter 10 MHz LSB, darüber USB). Die Werte sind fest im Gerät, es gibt keinen Datenabruf. Welche Bänder erscheinen, bestimmt die Bandauswahl.
+Standardmässig aus. Im Web-Menü (Reiter «Anzeige») einschalten, sie erscheint dann nach «Mode» (die Position lässt sich ändern). Die Seite zeigt je Band den SSB-Bereich nach dem IARU Region 1 Bandplan (gültig ab 16.10.2020) und das übliche Seitenband (unter 10 MHz LSB, darüber USB). Die Werte sind fest im Gerät, es gibt keinen Datenabruf. Welche Bänder erscheinen, bestimmt die Bandauswahl.
 
 | Band | SSB-Bereich (MHz) | Seitenband |
 |---|---|---|

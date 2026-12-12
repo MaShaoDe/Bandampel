@@ -8,6 +8,7 @@ Zählung: Eine neue Funktion erhöht die mittlere Zahl (1.5.0 zu 1.6.0). Eine Fe
 
 | Version | Gemergt | PR | Inhalt |
 |---|---|---|---|
+| 1.24.0 | 2026-12-12 | #68 | Space Wx mit eigenen Symbolen (Blitz, Pfeile, Feldlinien, Zickzack), neue Standardreihenfolge: Space Wx direkt nach Solar. Gespeicherte Reihenfolge bleibt. Nicht kompiliert und nicht am Gerät getestet |
 | 1.23.1 | 2026-12-12 | #67 | STATUS: 1.23.0 am CYD und am 4 Zoll getestet, offene Punkte und Vorschläge nachgeführt |
 | 1.23.0 | 2026-12-12 | #66 | Web-Menü: Reiter «Funk» heisst «Station und Daten», neuer Schalter «Bild um 180° drehen». Nicht kompiliert und nicht am Gerät getestet |
 | 1.22.3 | 2026-12-12 | #64 | STATUS: Freeze für den CYD aufgehoben, Stand 1.22.2 (am CYD getestet, 4 Zoll ungetestet) |

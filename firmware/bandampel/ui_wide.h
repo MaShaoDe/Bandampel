@@ -344,10 +344,10 @@ static void wDrawPageDetails() {
   const int tw = 228, th = 124;
   const int x1 = 8, x2 = WW - 8 - tw;
   const int y1 = W_HDR + 6, y2 = y1 + th + 6;
-  wDetailCard(x1, y1, tw, th, "X-Ray (Flares)", solar.xray,  "",     d ? levelXray(solar.xray)   : C_UNK, 1, "ruhig", "leicht erhoeht", "Funkstoerung");
-  wDetailCard(x2, y1, tw, th, "Sonnenwind",     solar.wind,  "km/s", d ? levelWind(solar.wind)   : C_UNK, 4, "ruhig", "erhoeht", "schnell");
-  wDetailCard(x1, y2, tw, th, "Magnetfeld Bz",  solar.bz,    "nT",   d ? levelBz(solar.bz)       : C_UNK, 2, "ruhig", "unruhig", "gestoert");
-  wDetailCard(x2, y2, tw, th, "Rauschen",       solar.noise, "",     d ? levelNoise(solar.noise) : C_UNK, 3, "leise", "mittel", "laut");
+  wDetailCard(x1, y1, tw, th, "X-Ray (Flares)", solar.xray,  "",     d ? levelXray(solar.xray)   : C_UNK, 6, "ruhig", "leicht erhoeht", "Funkstoerung");
+  wDetailCard(x2, y1, tw, th, "Sonnenwind",     solar.wind,  "km/s", d ? levelWind(solar.wind)   : C_UNK, 7, "ruhig", "erhoeht", "schnell");
+  wDetailCard(x1, y2, tw, th, "Magnetfeld Bz",  solar.bz,    "nT",   d ? levelBz(solar.bz)       : C_UNK, 8, "ruhig", "unruhig", "gestoert");
+  wDetailCard(x2, y2, tw, th, "Rauschen",       solar.noise, "",     d ? levelNoise(solar.noise) : C_UNK, 9, "leise", "mittel", "laut");
 }
 
 // ---------------- Seite Info ----------------
