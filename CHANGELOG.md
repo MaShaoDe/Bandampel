@@ -8,6 +8,7 @@ Zählung: Eine neue Funktion erhöht die mittlere Zahl (1.5.0 zu 1.6.0). Eine Fe
 
 | Version | Gemergt | PR | Inhalt |
 |---|---|---|---|
+| 1.23.1 | 2026-12-12 | #67 | STATUS: 1.23.0 am CYD und am 4 Zoll getestet, offene Punkte und Vorschläge nachgeführt |
 | 1.23.0 | 2026-12-12 | #66 | Web-Menü: Reiter «Funk» heisst «Station und Daten», neuer Schalter «Bild um 180° drehen». Nicht kompiliert und nicht am Gerät getestet |
 | 1.22.3 | 2026-12-12 | #64 | STATUS: Freeze für den CYD aufgehoben, Stand 1.22.2 (am CYD getestet, 4 Zoll ungetestet) |
 | 1.22.2 | 2026-12-12 | #65 | Fehlerbehebung: Typ `ColGeo` nach `settings.h` verschoben (Build-Fehler «ColGeo does not name a type» in 1.22.0). Gebaut und am CYD getestet (Marcel, 12.12.2026): Seite Bandplan, Bandauswahl und Reihenfolge laufen. 4 Zoll ungetestet |
