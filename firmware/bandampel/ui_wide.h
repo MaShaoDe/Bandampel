@@ -24,11 +24,11 @@ static void wDrawClock() {
     gmtime_r(&now, &u);
     strftime(utc, sizeof(utc), "%H:%MZ", &u);
   }
-  tft.setFont(&lgfx::fonts::Font2);
+  fontSmall();
   tft.setTextColor(COL_DIM, COL_HDR);
   int wu = tft.textWidth(utc);
   tft.drawString(utc, WW - 8 - wu, 7);
-  tft.setFont(&lgfx::fonts::Font4);
+  fontBig();
   tft.setTextColor(COL_TEXT, COL_HDR);
   int wl = tft.textWidth(loc);
   tft.drawString(loc, WW - 8 - wu - (wu ? 8 : 0) - wl, 1);
@@ -36,7 +36,7 @@ static void wDrawClock() {
 
 static void wDrawHeader() {
   tft.fillRect(0, 0, WW, W_HDR, COL_HDR);
-  tft.setFont(&lgfx::fonts::Font4);
+  fontBig();
   tft.setTextColor(COL_TEXT, COL_HDR);
   tft.drawString(PAGE_NAMES[pageIds[page]], 8, 1);    // Seitenname gross, links. Das Rufzeichen steht in der Fusszeile
   wDrawClock();
@@ -45,7 +45,7 @@ static void wDrawHeader() {
 static void wDrawFooter() {
   const int fy = WH - W_FTR;
   tft.fillRect(0, fy, WW, W_FTR, COL_BG);
-  tft.setFont(&lgfx::fonts::Font2);
+  fontSmall();
   tft.setTextColor(COL_DIM, COL_BG);
   String left = statusMsg;
   if (haveData) { String a = dataAgeText(); left = a.length() ? String("Daten vor ") + a : String("Daten OK"); }
@@ -76,11 +76,11 @@ static void wTile(int x, int y, int w, int h, const char* label, const String& v
   tft.fillRoundRect(x, y, w, h, 10, COL_HDR);
   tft.drawRoundRect(x, y, w, h, 10, col);
   tft.drawRoundRect(x + 1, y + 1, w - 2, h - 2, 9, col);
-  tft.setFont(&lgfx::fonts::Font4);
+  fontBig();
   tft.setTextColor(COL_DIM, COL_HDR);
   tft.drawString(label, x + 12, y + 10);
   drawIcon(icon, x + w - 28, y + 24, col);
-  tft.setFont(&lgfx::fonts::Font8);
+  fontStd(&lgfx::fonts::Font8);
   tft.setTextColor(col, COL_HDR);
   String v = val.length() ? val : String("--");
   int tw = tft.textWidth(v);
@@ -102,7 +102,7 @@ static void wDrawPageOverview() {
 static void wDrawPageBands() {
   const int X0 = 64, CW = 50, BW = 42;
   const int YD = 64, YN = 132, BH = 62;
-  tft.setFont(&lgfx::fonts::Font4);
+  fontBig();
   tft.setTextColor(COL_DIM, COL_BG);
   int vi[8];
   int nv = visibleCols(FC_LABELS, 8, vi);
@@ -130,11 +130,11 @@ static void wDrawPageBands() {
     haveData && solar.a.length()   ? levelA(solar.a.toInt())     : C_UNK };
   for (int i = 0; i < 3; i++) {
     int x = 12 + i * 156;
-    tft.setFont(&lgfx::fonts::Font4);
+    fontBig();
     tft.setTextColor(COL_DIM, COL_BG);
     tft.drawString(lab[i], x, 240);
     int lw = tft.textWidth(lab[i]);
-    tft.setFont(&lgfx::fonts::Font6);
+    fontStd(&lgfx::fonts::Font6);
     tft.setTextColor(colFor(cc[i]), COL_BG);
     tft.drawString(val[i].length() ? val[i] : String("--"), x + lw + 10, 224);
   }
@@ -183,7 +183,7 @@ static void wDrawPageSun() {
     }
   }
 
-  tft.setFont(&lgfx::fonts::Font4);
+  fontBig();
   if (!have) {
     tft.setTextColor(COL_DIM, COL_BG);
     drawCentered("Warte auf Uhrzeit", CX, 96);
@@ -203,7 +203,7 @@ static void wDrawPageSun() {
   if (gl) {
     tft.setTextColor(COL_YELLOW, COL_BG);
     drawCentered("GRAYLINE AKTIV", CX, 84);
-    tft.setFont(&lgfx::fonts::Font2);
+    fontSmall();
     tft.setTextColor(COL_DIM, COL_BG);
     drawCentered("160, 80, 40 m oft gut", CX, 116);
   } else {
@@ -211,13 +211,13 @@ static void wDrawPageSun() {
     drawCentered("Grayline in " + fmtDur(untilGl), CX, 96);
   }
 
-  tft.setFont(&lgfx::fonts::Font2);
+  fontSmall();
   tft.setTextColor(COL_DIM, COL_BG);
   tft.drawString("Aufgang", 14, 190);
   String lu = "Untergang";
   tft.drawString(lu, WW - 14 - tft.textWidth(lu), 190);
   drawCentered("Tageslaenge", CX, 190);
-  tft.setFont(&lgfx::fonts::Font6);
+  fontStd(&lgfx::fonts::Font6);
   tft.setTextColor(COL_YELLOW, COL_BG);
   tft.drawString(hhmm(sr), 14, 208);
   String ts = hhmm(ss);
@@ -227,7 +227,7 @@ static void wDrawPageSun() {
   String dls = String(dl / 3600) + ":" + (((dl % 3600) / 60) < 10 ? "0" : "") + String((dl % 3600) / 60);
   drawCentered(dls, CX, 208);
 
-  tft.setFont(&lgfx::fonts::Font4);
+  fontBig();
   tft.setTextColor(COL_DIM, COL_BG);
   time_t nextEv = isDay ? ss : (now < sr ? sr : sr + 86400);
   drawCentered(String(isDay ? "Untergang in " : "Aufgang in ") + fmtDur((long)(nextEv - now)), CX, 262);
@@ -248,7 +248,7 @@ static void wDrawModeBlock(const char* name, bool cw, int y, int bh) {
     drawBand(cx - cg.bw / 2, y,          cg.bw, bh, d);
     drawBand(cx - cg.bw / 2, y + bh + 4, cg.bw, bh, n);
   }
-  tft.setFont(&lgfx::fonts::Font2);
+  fontSmall();
   tft.setTextColor(COL_TEXT, COL_BG);
   tft.drawString(name, 4, y + (2 * bh + 4) / 2 - tft.fontHeight() / 2);
   drawIcon(1, 48, y + bh / 2, COL_YELLOW);
@@ -257,7 +257,7 @@ static void wDrawModeBlock(const char* name, bool cw, int y, int bh) {
 
 static void wDrawPageModes() {
   const int X0 = 64, CWID = 50;
-  tft.setFont(&lgfx::fonts::Font4);
+  fontBig();
   tft.setTextColor(COL_DIM, COL_BG);
   int vi[8];
   int nv = visibleCols(FC_LABELS, 8, vi);
@@ -281,7 +281,7 @@ static void wDrawPageModes() {
     if (showSsb) { wDrawModeBlock("SSB", false, y, bh); y += step; }
   }
   if (n == 2) tft.drawFastHLine(8, 62 + 2 * bh + 4 + 4, WW - 16, COL_GREY);
-  tft.setFont(&lgfx::fonts::Font2);
+  fontSmall();
   tft.setTextColor(COL_DIM, COL_BG);
   if (showCw) tft.drawString("CW inkl. Digital (FT8)", 8, 250);
   tft.drawString("Faustregel, keine Prognose", 8, 268);
@@ -296,7 +296,7 @@ static void wDrawPageLive() {
   for (int k = 0; k < nv; k++) {
     int i = vi[k];
     int cx = cg.x0 + k * cg.cw + cg.cw / 2;
-    tft.setFont(&lgfx::fonts::Font4);
+    fontBig();
     tft.setTextColor(COL_DIM, COL_BG);
     tft.drawString(LIVE_LABELS[i], cx - tft.textWidth(LIVE_LABELS[i]) / 2, 34);
     int c = haveLive ? liveCount[i] : 0;
@@ -308,11 +308,11 @@ static void wDrawPageLive() {
     tft.drawRoundRect(cx - cg.bw / 2, BASE - HMAX, cg.bw, HMAX, 4, COL_GREY);
     if (h > 0) tft.fillRoundRect(cx - cg.bw / 2, BASE - h, cg.bw, h, 3, colFor(liveCond(i)));
     String sc = haveLive ? shortCount(c) : String("--");
-    tft.setFont(&lgfx::fonts::Font2);
+    fontSmall();
     tft.setTextColor(COL_TEXT, COL_BG);
     tft.drawString(sc, cx - tft.textWidth(sc) / 2, BASE + 8);
   }
-  tft.setFont(&lgfx::fonts::Font2);
+  fontSmall();
   tft.setTextColor(COL_DIM, COL_BG);
   tft.drawString(String("LIVE: WSPR-Spots der letzten ") + cfg.liveMinutes + " min", 8, 250);
   tft.drawString(String("Sender oder Empfaenger in ") + cfg.liveFields, 8, 268);
@@ -325,7 +325,7 @@ static void wDetailCard(int x, int y, int w, int h, const char* label, const Str
   tft.fillRoundRect(x, y, w, h, 10, COL_HDR);
   tft.drawRoundRect(x, y, w, h, 10, col);
   tft.drawRoundRect(x + 1, y + 1, w - 2, h - 2, 9, col);
-  tft.setFont(&lgfx::fonts::Font4);
+  fontBig();
   tft.setTextColor(COL_DIM, COL_HDR);
   tft.drawString(label, x + 12, y + 10);
   drawIcon(icon, x + w - 28, y + 24, col);
@@ -354,7 +354,7 @@ static void wDrawPageDetails() {
 
 // ---------------- Seite Info ----------------
 static void wInfoRow(int y, const char* label, const String& val, uint16_t col) {
-  tft.setFont(&lgfx::fonts::Font4);
+  fontBig();
   tft.setTextColor(COL_DIM, COL_BG);
   tft.drawString(label, 12, y);
   tft.setTextColor(col, COL_BG);
@@ -385,7 +385,7 @@ static void wDrawPageInfo() {
 
 // ---------------- Seite About ----------------
 static void wDrawPageAbout() {
-  tft.setFont(&lgfx::fonts::Font4);
+  fontBig();
   tft.setTextColor(COL_TEXT, COL_BG);
   tft.setTextSize(1.5f);
   tft.drawString("BANDAMPEL", 12, 36);
@@ -398,7 +398,7 @@ static void wDrawPageAbout() {
   tft.drawString("aka FerienBSD", 12, 162);
 
   tft.qrcode(FW_URL, 300, 40, 160, 3);
-  tft.setFont(&lgfx::fonts::Font2);
+  fontSmall();
   tft.setTextColor(COL_DIM, COL_BG);
   drawCentered("GitHub", 380, 206);
 
