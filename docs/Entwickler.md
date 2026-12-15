@@ -10,6 +10,7 @@ Für alle, die den Quellcode anpassen wollen. Bedienung: [Benutzerhandbuch](Benu
 - `firmware/bandampel/settings.h`: Laufzeit-Konfiguration (Struktur `Cfg`, Speichern im Flash).
 - `firmware/bandampel/webcfg.h`: Web-Menü.
 - `firmware/bandampel/ui_wide.h`: Layout für 480 x 320 (Variante 4 Zoll, nur mit `UI_WIDE 1`).
+- `firmware/bandampel/fonts_smooth.h` und `fonts_vlw.h`: geglättete VLW-Schriften (16 und 28 px). `SMOOTH_FONTS 0` in `secrets.h` schaltet auf die alten Bitmap-Schriften zurück. `fonts_vlw.h` wird mit `firmware/tools/smoothfont/make_vlw.py` erzeugt (Pillow, DejaVu Sans Condensed Bold). Ungetestet.
 - `firmware/bandampel/lgfx_cyd.h`: Display- und Pin-Konfiguration für LovyanGFX.
 - `firmware/bandampel/secrets.h.example`: Vorlage für `secrets.h` (privat, nie committen).
 - `firmware/bandampel/sketch.yaml`: Board und Flash-Aufteilung für `arduino-cli`.
