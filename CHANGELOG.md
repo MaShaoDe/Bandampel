@@ -8,7 +8,7 @@ Zählung: Eine neue Funktion erhöht die mittlere Zahl (1.5.0 zu 1.6.0). Eine Fe
 
 | Version | Gemergt | PR | Inhalt |
 |---|---|---|---|
-| 1.27.0 | offen | offen | Neu: geglättete VLW-Schriften (16 und 28 px) auf allen Seiten, Schalter `SMOOTH_FONTS` (Vorgabe 1, 0 = alte Schriften). Ungetestet, Layouts können abweichen |
+| 1.27.0 | offen | offen | Neu: geglättete VLW-Schriften (16 und 28 px), Schalter `SMOOTH_FONTS`: Vorgabe an bei 4 Zoll, aus beim CYD (bleibt wie 1.26.9). Ungetestet am 4 Zoll |
 | 1.26.9 | 2026-12-12 | #79 | STATUS: Doku-Umbau (PR #73 bis #78) nachgeführt, offene Punkte aktualisiert. Nur Doku |
 | 1.26.8 | 2026-12-12 | #78 | Neu: docs/Entwickler.md (Technik, aktualisiert: Web-Schalter statt ROTATION, Abrufintervalle, Variante 4 Zoll mit UI_WIDE). docs/Firmware_V1.md verweist nur noch dorthin. Nur Doku |
 | 1.26.7 | 2026-12-12 | #77 | README neu geschrieben: beide Varianten (CYD und 4 Zoll), Selbstbau in 3 Schritten mit Verweisen, Dokumentationsübersicht, englische Zusammenfassung angepasst. Nur Doku |

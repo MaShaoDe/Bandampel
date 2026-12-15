@@ -2,10 +2,14 @@
 // Copyright (c) 2026 FerienBSD aka Marcel Sauder
 // Schriften: SMOOTH_FONTS 1 = geglaettete VLW-Schriften (fonts_vlw.h), 0 = eingebaute Bitmap-Fonts wie bisher.
 // fontSmall() ersetzt Font2 (etwa 16 px), fontBig() ersetzt Font4 (etwa 26 px), fontStd() fuer die Ziffernfonts 6, 7, 8.
-// Einstellbar in secrets.h (vor diesem Include). UNGETESTET.
+// Vorgabe: 1 bei PANEL_BIG (4 Zoll), 0 beim CYD. Einstellbar in secrets.h (vor diesem Include). Am 4 Zoll UNGETESTET.
 #pragma once
 #ifndef SMOOTH_FONTS
-#define SMOOTH_FONTS 1
+#if PANEL_BIG
+#define SMOOTH_FONTS 1   // 4 Zoll und groesser: geglaettet
+#else
+#define SMOOTH_FONTS 0   // CYD 2,8 Zoll: alte Schriften, der Platz reicht fuer die geglaettete Schrift nicht
+#endif
 #endif
 
 #if SMOOTH_FONTS
